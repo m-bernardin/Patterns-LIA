@@ -6,6 +6,7 @@ import java.util.Locale;
 import ca.mbernardin.model.Session;
 import ca.mbernardin.model.User;
 import ca.mbernardin.service.ConferenceService;
+import ca.mbernardin.service.SceneManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
@@ -58,7 +59,7 @@ public class CreateEditConferenceController {
 	@FXML
 	void CreateConference(ActionEvent event) {
 		if (!isAdmin()) {
-		    showError("Access denied.");
+		    SceneManager.showError("Access denied.","Conference Error");
 		    return;
 		}
 	    if (!validateFields()) {
@@ -78,7 +79,7 @@ public class CreateEditConferenceController {
 	       alert.setContentText("Conference created successfully.");
 	       alert.showAndWait();
 	    } else {
-	        showError("Unable to create conference.");
+	        SceneManager.showError("Unable to create conference.","Conference Error");
 	    }
 	}
 	/**
@@ -87,13 +88,13 @@ public class CreateEditConferenceController {
     @FXML
     void SaveConference(ActionEvent event) {
     	if (!isAdmin()) {
-    	    showError("Access denied.");
+    	    SceneManager.showError("Access denied.","Conference Error");
     	    return;
     	}	if (!validateFields()) {
             return;
         }
      if (conferenceId == -1) {
-            showError("No conference selected.");
+            SceneManager.showError("No conference selected.","Conference Error");
             return;
         }
         String title = titleTextField.getText().trim();
@@ -110,7 +111,7 @@ public class CreateEditConferenceController {
             alert.setContentText("Conference updated successfully.");
            alert.showAndWait();
         } else {
-            showError("Unable to update all conference details.");  }
+            SceneManager.showError("Unable to update all conference details.","Conference Error");  }
   }
 
     /**
@@ -136,23 +137,23 @@ public class CreateEditConferenceController {
     	// Check empty fields
         if (titleTextField.getText().trim().isEmpty() || locTextField.getText().trim().isEmpty()|| capTextField.getText().trim().isEmpty()
             || sDatePicker.getValue() == null|| eDatePicker.getValue() == null) {
-            showError("Please complete all fields.");
+            SceneManager.showError("Please complete all fields.","Conference Error");
             return false;
         }
         // Validate dates
         if (!ConferenceService.isValidDate(sDatePicker.getValue(), eDatePicker.getValue())) {
-            showError("End date cannot be before the start date.");
+            SceneManager.showError("End date cannot be before the start date.","Conference Error");
             return false;
         }
         // Check capacity
         try {
             int capacity = Integer.parseInt(capTextField.getText().trim());
             if (!ConferenceService.isValidCapacity(capacity)) {
-                showError("Capacity must be greater than zero.");
+                SceneManager.showError("Capacity must be greater than zero.","Conference Error");
                 return false;
             }
         } catch (NumberFormatException e) {
-            showError("Capacity must be a whole number.");
+            SceneManager.showError("Capacity must be a whole number.","Conference Error");
             return false;
         }
         return true;
@@ -165,17 +166,5 @@ public class CreateEditConferenceController {
      boolean admin = user != null && "Administrator".equals(user.getUsertype());
         return admin;
     }
-    /**
-     * Displays an error message.
-     * @param message the error message
-     */
-    private void showError(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Conference Error");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
-
 }
  
