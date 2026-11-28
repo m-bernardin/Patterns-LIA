@@ -1,10 +1,15 @@
 package ca.mbernardin.controller;
 
 import java.sql.Date;
+import java.util.Set;
 
+import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
 import ca.mbernardin.i18n.I18n;
+import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.ConferenceRow;
 import ca.mbernardin.model.Session;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -36,6 +41,7 @@ public class AdminPanelController {
     
     @FXML public void initialize(){
         populateText();
+        setupTable();
         loadTable();
     }
     @FXML public void switchLang(){
@@ -65,12 +71,18 @@ public class AdminPanelController {
         refreshConfBttn.setText(I18n.translate("adminPanel.refreshConfBttn"));
         openReportsBttn.setText(I18n.translate("adminPanel.openReportsBttn"));
     }
-    private void loadTable(){
+    private void setupTable(){
         idCol.setCellValueFactory(new PropertyValueFactory<>("id"));
         titleCol.setCellValueFactory(new PropertyValueFactory<>("title"));
         capacityCol.setCellValueFactory(new PropertyValueFactory<>("capacity"));
         startCol.setCellValueFactory(new PropertyValueFactory<>("startDate"));
         endCol.setCellValueFactory(new PropertyValueFactory<>("endDate"));
         locationCol.setCellValueFactory(new PropertyValueFactory<>("location"));
+    }
+    private void loadTable(){
+        ObservableList<ConferenceRow> confs=FXCollections.observableArrayList();
+        Set<Conference> prototypeConfs=ConferenceDatabaseAccessObject.getAll();
+        prototypeConfs.forEach(t->confs.add(new ConferenceRow(t)));
+        confTable.setItems(confs);
     }
 }
