@@ -1,4 +1,4 @@
-package ca.mbernardin.service;
+package ca.mbernardin.model;
 
 import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.Subscription;
