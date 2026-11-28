@@ -6,7 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import ca.mbernardin.model.Logger;
+import ca.mbernardin.service.LoggingService;
 
 /**
  * PasswordDatabaseAccessObject
@@ -25,20 +25,20 @@ public class PasswordDatabaseAccessObject extends DatabaseAccessObject{
 
         }
         catch(SQLException e){
-            Logger.logSQL(e);
+            LoggingService.logSQL(e);
             return false;
         }
     }
     protected static boolean create(int user_id,String password_hash){
         try(Connection connection=DriverManager.getConnection(target);
-            PreparedStatement inserter=connection.prepareStatement("INSERT INTO Credentials VALUES(?,?);");){
+            PreparedStatement inserter=connection.prepareStatement("INSERT INTO Credentials(user_id,password_hash) VALUES(?,?);");){
                 inserter.setInt(1,user_id);
                 inserter.setString(2,password_hash);
                 inserter.executeUpdate();
                 return true;
         }
         catch(SQLException e){
-            Logger.logSQL(e);
+            LoggingService.logSQL(e);
             return false;
         }
     }
@@ -51,7 +51,7 @@ public class PasswordDatabaseAccessObject extends DatabaseAccessObject{
                 return true;
         }
         catch(SQLException e){
-            Logger.logSQL(e);
+            LoggingService.logSQL(e);
             return false;
         }
     }

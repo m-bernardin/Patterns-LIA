@@ -11,31 +11,32 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import ca.mbernardin.model.Logger;
-
+import ca.mbernardin.service.LoggingService;
 /**
  * DatabaseObject
  */
 public class DatabaseAccessObject {
-    private static String fileLocation="../../../../resources/ca/mbernardin/database/database.db";
+    private static String fileLocation="src/main/resources/ca/mbernardin/database/database.db";
     protected static String target="jdbc:sqlite:"+fileLocation;
     public static boolean intializeDatabase(){
         try(Connection connection=DriverManager.getConnection(target);
             Statement executer=connection.createStatement();){
                 File database=new File(fileLocation);
                 if(!database.exists())database.createNewFile();
-                List<String> definitionCommands=readFile(new File("../../../../resources/ca/mbernardin/sql/schema.sql"));
-                List<String> seedingCommands=readFile(new File("../../../../resources/ca/mbernardin/sql/seed.sql"));
+                List<String> definitionCommands=readFile(new File("src/main/resources/ca/mbernardin/sql/schema.sql"));
+                List<String> seedingCommands=readFile(new File("src/main/resources/ca/mbernardin/sql/seed.sql"));
                 for(int i=0;i<definitionCommands.size();++i)executer.executeUpdate(definitionCommands.get(i));
                 for(int i=0;i<seedingCommands.size();++i)executer.executeUpdate(seedingCommands.get(i));
                 return true;
         }
         catch(IOException e1){
-            Logger.logIo(e1);
+            LoggingService.logIO(e1);
+            System.out.println("**"+e1.getMessage());
             return false;
         }
         catch(SQLException e2){
-            Logger.logSQL(e2);
+            LoggingService.logSQL(e2);
+            System.out.println("**"+e2.getMessage());
             return false;
         }
 
@@ -45,7 +46,8 @@ public class DatabaseAccessObject {
         Scanner reader=new Scanner(file);
         String command="";
         String line="";
-        while((line=reader.nextLine().trim())!=null){
+        while(reader.hasNext()){
+            line=reader.nextLine().trim();
             if(line.matches("--.*"))continue;
             command+=line+" ";
             if(line.matches(".*;")){

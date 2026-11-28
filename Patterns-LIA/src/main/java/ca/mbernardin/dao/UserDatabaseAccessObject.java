@@ -9,8 +9,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import ca.mbernardin.model.Logger;
 import ca.mbernardin.model.User;
+import ca.mbernardin.service.LoggingService;
 
 /**
  * UsersDatabaseObject
@@ -19,7 +19,7 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
     public static Set<User> getAll(){
         try(Connection connection=DriverManager.getConnection(target);
             Statement query=connection.createStatement();
-            ResultSet resultSet=query.executeQuery("SELECT * FROM Users;")){
+            ResultSet resultSet=query.executeQuery("SELECT * FROM User;")){
                 Set<User> users=new HashSet<>();
                 while(resultSet.next()){
                     int user_id=resultSet.getInt("user_id");
@@ -32,7 +32,7 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
                 return users;
         }
         catch(SQLException e){
-            Logger.logSQL(e);
+            LoggingService.logSQL(e);
             return null;
         }
     }
@@ -49,7 +49,7 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
                 return new User(user_id, full_name, email, age, usertype);
             }
         catch(SQLException e){
-            Logger.logSQL(e);
+            LoggingService.logSQL(e);
             return null;
         }
     }
@@ -61,13 +61,13 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
                 return true;
         }
         catch(SQLException e){
-            Logger.logSQL(e);
+            LoggingService.logSQL(e);
             return false;
         }
     }
     public static boolean create(String full_name,String email,int age,String hashedPassword){
         try(Connection connection=DriverManager.getConnection(target);
-            PreparedStatement inserter=connection.prepareStatement("INSERT INTO User VALUES(?,?,?,'Participant');");){
+            PreparedStatement inserter=connection.prepareStatement("INSERT INTO User(full_name,email,age) VALUES(?,?,?,'Participant');");){
                 inserter.setString(1,full_name);
                 inserter.setString(2,email);
                 inserter.setInt(3,age);
@@ -77,7 +77,7 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
                 return true;
         }
         catch(SQLException e){
-            Logger.logSQL(e);
+            LoggingService.logSQL(e);
             return false;
         }
     }
@@ -92,7 +92,7 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
                 else return -1;
         }
         catch(SQLException e){
-            Logger.logSQL(e);
+            LoggingService.logSQL(e);
             return -1;
         }
     }
@@ -105,7 +105,7 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
                 return true;
         }
         catch(SQLException e){
-            Logger.logSQL(e);
+            LoggingService.logSQL(e);
             return false;
         }
     }
@@ -118,7 +118,7 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
                 return true;
         }
         catch(SQLException e){
-            Logger.logSQL(e);
+            LoggingService.logSQL(e);
             return false;
         }
     }
@@ -131,7 +131,7 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
                 return true;
         }
         catch(SQLException e){
-            Logger.logSQL(e);
+            LoggingService.logSQL(e);
             return false;
         }
     }
