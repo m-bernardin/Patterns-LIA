@@ -7,6 +7,8 @@ import java.util.Map;
 import ca.mbernardin.App;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Stage;
 
 /**
@@ -32,5 +34,17 @@ public class SceneManager {
             LoggingService.logIO(e);
             return null;
         }
+    }
+    /**
+     * Displays an error message.
+     * @param message the error message
+     * @author Manal, Mathieu Bernardin
+     */
+    private void showError(String message,String title){
+        Alert alert=new Alert(AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }
