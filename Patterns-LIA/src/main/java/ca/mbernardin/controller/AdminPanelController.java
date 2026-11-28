@@ -48,12 +48,15 @@ public class AdminPanelController {
         Session.toggleLocale();
         initialize();
     }
+    // TODO this system still needs to be figured out
     @FXML public void logout(){}
     @FXML public void createConf(){}
     @FXML public void editConf(){}
     @FXML public void deleteConf(){}
     @FXML public void refreshConfs(){}
     @FXML public void openReports(){}
+    // all the way down to here...
+    // we should really figure it out
     private void populateText(){
         logoutBttn.setText(I18n.translate("adminPanel.logoutBttn"));
         titleLbl.setText(I18n.translate("adminPanel.titleLbl"));
