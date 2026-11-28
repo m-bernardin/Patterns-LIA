@@ -35,16 +35,13 @@ public class SceneManager {
             return null;
         }
     }
-    /**
-     * Displays an error message.
-     * @param message the error message
-     * @author Manal, Mathieu Bernardin
-     */
-    public static void showError(String message,String title){
-        Alert alert=new Alert(AlertType.ERROR);
+    private static void showAlert(String message,String title,AlertType type){
+        Alert alert=new Alert(type);
         alert.setTitle(title);
-        alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
     }
+    public static void showError(String message,String title){showAlert(message,title,AlertType.ERROR);}
+    public static void showInfo(String message,String title){showAlert(message,title,AlertType.INFORMATION);}
+
 }
