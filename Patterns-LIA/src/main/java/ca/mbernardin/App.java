@@ -8,6 +8,8 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+import ca.mbernardin.service.SceneManager;
+
 /**
  * Hello world!
  *
@@ -22,10 +24,6 @@ public class App extends Application
     @Override
     public void start(Stage stage) throws Exception {
         //setUpDatabase();
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("/ca/mbernardin/View/MyProfile.fxml"));
-        Scene scene = new Scene(loader.load());
-        stage.setTitle("Conference Management System");
-        stage.setScene(scene);
-        stage.show();
+        SceneManager.init(stage);
     }
 }
