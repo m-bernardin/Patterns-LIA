@@ -8,8 +8,34 @@
 
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
+            fx:controller="AdminPanelController"
             prefHeight="400.0" prefWidth="600.0">
-  <Vbox><children>
+  <Vbox fx:id="wrapper"><children>
+    <!--ribbon-->
+    <HBox fx:id="ribbonBox"><children>
+      <Button fx:id="langSwitchBttn" text="EN/FR" onAction="#switchLang"/>
+      <Button fx:id="logoutBttn" onAction="#logout"/>
+    </children></HBox>
+    <!--titles-->
+    <Label fx:id="titleLbl"/>
+    <Label fx:id="subtitleLbl"/>
+    <Label fx:id="tableTitleLbl"/>
+    <!--conferences table-->
+    <TableView fx:id="confTable"><columns>
+      <TableColumn fx:id="idCol"/>
+      <TableColumn fx:id="titleCol"/>
+      <TableColumn fx:id="capacityCol"/>
+      <TableColumn fx:id="startCol"/>
+      <TableColumn fx:id="endCol"/>
+      <TableColumn fx:id="locationCol"/>
+    </columns></TableView>
+    <!--controls-->
+    <HBox fx:id="controlBox"><children>
+      <Button fx:id="createConfBttn" onAction="#createConf"/>
+      <Button fx:id="editConfBttn" onAction="#editConf"/>
+      <Button fx:id="deleteConfBttn" onAction="#deleteConf"/>
+      <Button fx:id="refreshBttn" onAction="#refreshConfs"/>
+      <Button fx:id="openReportsBttn" onAction="#openReports"/>
+    </children></HBox>
   </children></Vbox>
 </AnchorPane>
