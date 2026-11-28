@@ -9,6 +9,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
  * AdminPanelController
@@ -60,5 +61,12 @@ public class AdminPanelController {
         refreshConfBttn.setText(I18n.translate("adminPanel.refreshConfBttn"));
         openReportsBttn.setText(I18n.translate("adminPanel.openReportsBttn"));
     }
-    private void loadTable(){}
+    private void loadTable(){
+        idCol.setCellValueFactory(new PropertyValueFactory<>("id"));
+        titleCol.setCellValueFactory(new PropertyValueFactory<>("title"));
+        capacityCol.setCellValueFactory(new PropertyValueFactory<>("capacity"));
+        startCol.setCellValueFactory(new PropertyValueFactory<>("startDate"));
+        endCol.setCellValueFactory(new PropertyValueFactory<>("endDate"));
+        locationCol.setCellValueFactory(new PropertyValueFactory<>("location"));
+    }
 }
