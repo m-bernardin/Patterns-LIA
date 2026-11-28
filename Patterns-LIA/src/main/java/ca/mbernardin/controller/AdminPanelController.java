@@ -4,6 +4,7 @@ import java.sql.Date;
 
 import ca.mbernardin.i18n.I18n;
 import ca.mbernardin.model.ConferenceRow;
+import ca.mbernardin.model.Session;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -37,7 +38,10 @@ public class AdminPanelController {
         populateText();
         loadTable();
     }
-    @FXML public void switchLang(){}
+    @FXML public void switchLang(){
+        Session.toggleLocale();
+        initialize();
+    }
     @FXML public void logout(){}
     @FXML public void createConf(){}
     @FXML public void editConf(){}
