@@ -73,11 +73,7 @@ public class CreateEditConferenceController {
 	    boolean success = ConferenceService.createConference(title, capacity, startDate, endDate, location);
 
 	    if (success) {
-	        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-	         alert.setTitle("Success");
-	        alert.setHeaderText(null);
-	       alert.setContentText("Conference created successfully.");
-	       alert.showAndWait();
+            SceneManager.showInfo("Conference created successfully.","Success");
 	    } else {
 	        SceneManager.showError("Unable to create conference.","Conference Error");
 	    }
@@ -105,11 +101,7 @@ public class CreateEditConferenceController {
 
         boolean success = ConferenceService.updateConference(conferenceId, title, capacity, startDate, endDate, location);
         if (success) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Success");
-           alert.setHeaderText(null);
-            alert.setContentText("Conference updated successfully.");
-           alert.showAndWait();
+            SceneManager.showInfo("Conference updated successfully.","Success");
         } else {
             SceneManager.showError("Unable to update all conference details.","Conference Error");  }
   }
