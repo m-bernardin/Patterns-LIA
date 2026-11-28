@@ -40,7 +40,7 @@ public class SceneManager {
      * @param message the error message
      * @author Manal, Mathieu Bernardin
      */
-    private void showError(String message,String title){
+    public static void showError(String message,String title){
         Alert alert=new Alert(AlertType.ERROR);
         alert.setTitle(title);
         alert.setHeaderText(null);
