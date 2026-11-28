@@ -6,6 +6,7 @@ import ca.mbernardin.model.Session;
 import ca.mbernardin.service.AccountValidator;
 import ca.mbernardin.service.HashingService;
 import ca.mbernardin.service.exceptions.InvalidFormatException;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;

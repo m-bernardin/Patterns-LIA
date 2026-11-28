@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Scanner;
 
 import ca.mbernardin.service.LoggingService;
+
 /**
  * DatabaseObject
  */

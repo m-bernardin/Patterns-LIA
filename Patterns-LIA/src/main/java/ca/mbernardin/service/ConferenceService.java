@@ -1,6 +1,8 @@
 package ca.mbernardin.service;
+
 import java.time.LocalDate;
 import java.sql.Date;
+
 import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
 
 /**

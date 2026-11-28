@@ -1,8 +1,5 @@
 package ca.mbernardin.model;
 
-import ca.mbernardin.model.Conference;
-import ca.mbernardin.model.Subscription;
-
 import java.util.Date;
 
 public class SubscriptionRow {

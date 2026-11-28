@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import ca.mbernardin.App;
+
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;

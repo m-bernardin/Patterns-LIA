@@ -1,18 +1,20 @@
 package ca.mbernardin.controller;
-import ca.mbernardin.model.Conference;
+
 import javafx.event.ActionEvent;
 import java.time.LocalDate;
 import java.util.Locale;
+
 import ca.mbernardin.model.Session;
+import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.User;
 import ca.mbernardin.service.ConferenceService;
 import ca.mbernardin.service.SceneManager;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert;
 
 /**
  * Manages the creation and editing of conferences.
