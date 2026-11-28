@@ -2,6 +2,7 @@ package ca.mbernardin.controller;
 
 import java.sql.Date;
 
+import ca.mbernardin.model.ConferenceRow;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -25,7 +26,10 @@ public class AdminPanelController {
     @FXML TableColumn<ConferenceRow,Date> endCol;
     @FXML TableColumn<ConferenceRow,Integer> locationCol;
     
-    @FXML public void initialize(){}
+    @FXML public void initialize(){
+        populateText();
+        loadTable();
+    }
     @FXML public void switchLang(){}
     @FXML public void logout(){}
     @FXML public void createConf(){}
@@ -33,4 +37,6 @@ public class AdminPanelController {
     @FXML public void deleteConf(){}
     @FXML public void refreshConfs(){}
     @FXML public void openReports(){}
+    private void populateText(){}
+    private void loadTable(){}
 }
