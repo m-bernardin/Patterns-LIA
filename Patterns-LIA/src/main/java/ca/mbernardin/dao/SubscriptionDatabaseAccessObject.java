@@ -19,8 +19,14 @@ import java.sql.Statement;
 
 /**
  * SubscriptionDatabaseAccessObject
+ * Allows other classes to access information from the Subscription table in the database.
+ * @author Mathieu Bernardin
  */
 public class SubscriptionDatabaseAccessObject extends DatabaseAccessObject{
+    /**
+     * Gets all registered subscriptions in the database.
+     * @return Set of all registered subscriptions; null if a connection error occurs.
+     */
     public static Set<Subscription> getAll(){
         try(Connection connection=DriverManager.getConnection(target);
             Statement query=connection.createStatement();
@@ -41,6 +47,14 @@ public class SubscriptionDatabaseAccessObject extends DatabaseAccessObject{
             return null;
         }
     }
+    /**
+     * Registers a new subscription in the database.
+     * @param user_id - the ID of the user who made the subscription.
+     * @param conference_id - the ID of the conference being subscribed to.
+     * @param waitinglist_status - wether or not this subscription is waitlisted.
+     * @param waitinglist_position - the time the subscription was made. Used for determining where in the waitlist users are.
+     * @return true if succesful; false otehrwise.
+     */
     public static boolean create(int user_id,int conference_id,boolean waitinglist_status,Date waitinglist_position){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement inserter=connection.prepareStatement("INSERT INTO Subscription (user_id, conference_id, waitinglist_status, waitinglist_position) VALUES (?, ?, ?, ?);");){
@@ -56,6 +70,12 @@ public class SubscriptionDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
+    /**
+     * Removes a subscription from the database.
+     * @param user_id - the ID of the user trying to unsubscribe.
+     * @param conference_id - the ID of the conference to be unsubscribed from.
+     * @return true if succesful; false otheriwse.
+     */
     public static boolean remove(int user_id,int conference_id){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement remover=connection.prepareStatement("DELETE FROM Subscription WHERE user_id=? AND conference_id=?;");){
@@ -69,6 +89,12 @@ public class SubscriptionDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
+    /**
+     * Dewaitlists a user from a conference.
+     * @param user_id - the ID of the user to be dewaitlisted.
+     * @param conference_id - the ID of the conference to be dewaitlisted from.
+     * @return true if succesful; false otherwise.
+     */
     public static boolean removeFromWaitingList(int user_id,int conference_id){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement updater=connection.prepareStatement("UPDATE Subscription SET waitinglist_status='False' WHERE user_id=? AND conference_id=?;");){
@@ -82,6 +108,11 @@ public class SubscriptionDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
+    /**
+     * Gets all of a user's subscriptions.
+     * @param user_id - the ID of the user to find subscriptions for.
+     * @return Set of the user's subscriptions; null if none found.
+     */
     public static Set<Conference> getSubscriptions(int user_id){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement query=connection.prepareStatement("SELECT * FROM Subscription WHERE user_id=?;");){
@@ -98,6 +129,11 @@ public class SubscriptionDatabaseAccessObject extends DatabaseAccessObject{
             return null;
         }
     }
+    /**
+     * Gets all of a user's confirmed (non-waitlisted) subscriptions.
+     * @param user_id - the ID of the user to find confirmed subscriptions for.
+     * @return Set of the user's confirmed subscriptions; null if none found.
+     */
     public static Set<Conference> getConfirmedSubscriptions(int user_id){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement query=connection.prepareStatement("SELECT * FROM Subscription WHERE user_id=? AND waitinglist_status='false';");){
@@ -114,6 +150,11 @@ public class SubscriptionDatabaseAccessObject extends DatabaseAccessObject{
             return null;
         }
     }
+    /**
+     * Gets all of a user's waitlisted subscriptions.
+     * @param user_id - the ID of the user to find waitlisted subscriptions for.
+     * @return Set of the user's waitlisted subscriptions; null if none found.
+     */
     public static Set<Conference> getWaitlistedSubscriptions(int user_id){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement query=connection.prepareStatement("SELECT * FROM Subscription WHERE user_id=? AND waitinglist_status='true';");){
@@ -130,7 +171,11 @@ public class SubscriptionDatabaseAccessObject extends DatabaseAccessObject{
             return null;
         }
     }
-    // Not sure any of these are actually useful
+    /**
+     * Gets all of a conference's subscribers.
+     * @param conference_id - the ID of the conference to find subscribers for.
+     * @return Set of the conference's subscribers; null if none found.
+     */
     public static Set<User> getSubscribers(int conference_id){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement query=connection.prepareStatement("SELECT * FROM Subscription WHERE conference_id=?;");){
@@ -147,6 +192,11 @@ public class SubscriptionDatabaseAccessObject extends DatabaseAccessObject{
             return null;
         }
     }
+    /**
+     * Gets all of a conference's confirmed (non-waitlisted) subscribers.
+     * @param conference_id - the ID of the conference to find confirmed subscribers for.
+     * @return Set of the conference's confirmed subscribers; null if none found.
+     */
     public static Set<User> getConfirmedSubscribers(int conference_id){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement query=connection.prepareStatement("SELECT * FROM Subscription WHERE conference_id=? AND waitinglist_status='false';");){
@@ -163,6 +213,11 @@ public class SubscriptionDatabaseAccessObject extends DatabaseAccessObject{
             return null;
         }
     }
+    /**
+     * Gets all of a conference's waitlisted subscribers.
+     * @param conference_id - the ID of the conference to find waitlisted subscribers for.
+     * @return Set of the conference's waitlisted subscribers; null if none found.
+     */
     public static Set<User> getWaitlistedSubscribers(int conference_id){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement query=connection.prepareStatement("SELECT * FROM Subscription WHERE conference_id=? AND waitinglist_status='true';");){
