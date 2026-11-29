@@ -36,17 +36,15 @@ public class SignupController {
     public void initialize(){
         populateText();
     }
-
     @FXML
     public void switchLang(){
         Session.toggleLocale();
         populateText();
     }
-
-    // TODO implement this once this system is figured out
     @FXML
-    public void back(){}
-
+    public void back(){
+        SceneManager.setMain("login",I18n.translate("login.title"));
+    }
     @FXML
     public void validate(){
         try{
@@ -62,7 +60,6 @@ public class SignupController {
             SceneManager.showError(message,I18n.translate("signup.invalidTitle"));
         }
     }
-
     private void populateText(){
         titleLbl.setText(I18n.translate("signup.titleLbl"));
         nameLbl.setText(I18n.translate("signup.nameLbl"));
@@ -72,5 +69,4 @@ public class SignupController {
         backBttn.setText(I18n.translate("signup.backBttn"));
         validateBttn.setText(I18n.translate("signup.validateBttn"));
     }
-
 }
