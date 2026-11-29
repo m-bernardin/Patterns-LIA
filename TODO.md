@@ -2,7 +2,6 @@
 1. FXML + Controller + JUnit
   - [ ] Login -> Manal
   - [x] Sign up -> Mathieu
-    - this is essentially done, just missing back() which is a whole system we have to figure out
   - [ ] My profile -> Mohammad
   - [ ] Create slash edit conference -> Manal
   - [ ] Admin panel -> Mathieu
