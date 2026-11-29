@@ -51,7 +51,6 @@ public class AdminPanelController {
         Session.toggleLocale();
         initialize();
     }
-    // TODO this system still needs to be figured out
     @FXML public void logout(){
         Session.clear();
         SceneManager.setMain("login",I18n.translate("login.title"));
@@ -65,6 +64,7 @@ public class AdminPanelController {
             SceneManager.showError(I18n.translate("exceptions.duplicateStageMessage"),I18n.translate("exceptions.duplicateStageTitle"));
         }
     }
+    // TODO figure out how this works with Manal
     @FXML public void editConf(){}
     @FXML public void deleteConf(){
         if(ConferenceDatabaseAccessObject.removeById(confTable.getSelectionModel().getSelectedItem().getConferenceId()))SceneManager.showError(I18n.translate("confDAO.badRemoveMessage"),I18n.translate("confDAO.badRemoveTitle"));
@@ -73,9 +73,9 @@ public class AdminPanelController {
     @FXML public void refreshConfs(){
         loadTable();
     }
-    @FXML public void openReports(){}
-    // all the way down to here...
-    // we should really figure it out
+    @FXML public void openReports(){
+        SceneManager.setMain("adminReports",I18n.translate("adminReports.title"));
+    }
     private void populateText(){
         logoutBttn.setText(I18n.translate("adminPanel.logoutBttn"));
         titleLbl.setText(I18n.translate("adminPanel.titleLbl"));
