@@ -27,6 +27,14 @@ public class SceneManager {
         activeStages.get("main").setTitle(title);
         activeStages.get("main").show();
     }
+    public static void openWindow(String target,String title)throws DuplicateStageException{
+        if(activeStages.containsKey(target))throw new DuplicateStageException();
+        Stage stage=new Stage();
+        stage.setScene(loadScene(target).getScene());
+        stage.setTitle(title);
+        stage.show();
+        activeStages.put(target,stage);
+    }
     public static Parent loadScene(String target){
         try{
             return new FXMLLoader(App.class.getResource(target+".fxml")).load();
@@ -44,5 +52,4 @@ public class SceneManager {
     }
     public static void showError(String message,String title){showAlert(message,title,AlertType.ERROR);}
     public static void showInfo(String message,String title){showAlert(message,title,AlertType.INFORMATION);}
-
 }
