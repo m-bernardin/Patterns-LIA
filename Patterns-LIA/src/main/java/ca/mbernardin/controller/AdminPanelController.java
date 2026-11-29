@@ -8,7 +8,9 @@ import ca.mbernardin.i18n.I18n;
 import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.ConferenceRow;
 import ca.mbernardin.model.Session;
+import ca.mbernardin.service.LoggingService;
 import ca.mbernardin.service.SceneManager;
+import ca.mbernardin.service.exceptions.DuplicateStageException;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -54,7 +56,15 @@ public class AdminPanelController {
         Session.clear();
         SceneManager.setMain("login",I18n.translate("login.title"));
     }
-    @FXML public void createConf(){}
+    @FXML public void createConf(){
+        try{
+            SceneManager.openWindow("createEditConference",I18n.translate("createEditConference.title"));
+        }
+        catch(DuplicateStageException e){
+            LoggingService.logDuplicateStage(e);
+            SceneManager.showError(I18n.translate("exceptions.duplicateStageMessage"),I18n.translate("exceptions.duplicateStageTitle"));
+        }
+    }
     @FXML public void editConf(){}
     @FXML public void deleteConf(){}
     @FXML public void refreshConfs(){}
