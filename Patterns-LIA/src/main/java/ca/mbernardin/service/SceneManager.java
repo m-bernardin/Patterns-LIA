@@ -17,6 +17,7 @@ import javafx.stage.Stage;
  */
 public class SceneManager {
     private static Map<String,Stage> activeStages=new HashMap<>();
+    private static Map<String,Object> activeControllers=new HashMap<>();
     private SceneManager(){}
     public static void init(Stage main){
         activeStages.put("main",main);
@@ -43,7 +44,9 @@ public class SceneManager {
     }
     public static Parent loadScene(String target){
         try{
-            return new FXMLLoader(App.class.getResource(target+".fxml")).load();
+            FXMLLoader loader=new FXMLLoader(App.class.getResource(target+".fxml"));
+            activeControllers.put(target,loader.getController());
+            return loader.load();
         }
         catch(IOException e){
             LoggingService.logIO(e);
@@ -55,6 +58,9 @@ public class SceneManager {
         alert.setTitle(title);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+    public static Object getController(String target){
+        return activeControllers.get(target);
     }
     public static void showError(String message,String title){showAlert(message,title,AlertType.ERROR);}
     public static void showInfo(String message,String title){showAlert(message,title,AlertType.INFORMATION);}
