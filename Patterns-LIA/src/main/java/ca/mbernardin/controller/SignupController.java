@@ -1,15 +1,11 @@
 package ca.mbernardin.controller;
 
-import java.util.Set;
-
 import ca.mbernardin.dao.UserDatabaseAccessObject;
 import ca.mbernardin.i18n.I18n;
 import ca.mbernardin.model.Session;
 import ca.mbernardin.service.AccountValidator;
 import ca.mbernardin.service.HashingService;
-import ca.mbernardin.service.SceneManager;
 import ca.mbernardin.service.exceptions.InvalidFormatException;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -17,11 +13,8 @@ import javafx.scene.control.TextField;
 
 /**
  * SignupController
- * Controller class for signup.fxml.
- * @author Mathieu Bernardin
  */
 public class SignupController {
-    // FXML links to relevant elements on signup.fxml.
     @FXML private Button langSwitchBttn;
     @FXML private Label titleLbl;
     @FXML private Label nameLbl;
@@ -34,57 +27,32 @@ public class SignupController {
     @FXML private TextField psswdField;
     @FXML private Button backBttn;
     @FXML private Button validateBttn;
-    /**
-     * Intializes this controller by populating the text of all elements, based on current Locale.
-     * Automatically called when signup.fxml is loaded.
-     */
+
     @FXML
     public void initialize(){
         populateText();
     }
-    /**
-     * Toggles the displayed lannguage.
-     * Called when the user clicks on {@link #langSwitchBttn}.
-     */
+
     @FXML
     public void switchLang(){
         Session.toggleLocale();
         populateText();
     }
-    /**
-     * Returns to the login page.
-     * Called when the user clicks on {@link #backBttn}.
-     */
+
+    // TODO implement this once this system is figured out
     @FXML
-    public void back(){
-        SceneManager.setMain("login",I18n.translate("login.title"));
-    }
-    /**
-     * Validates entered user info through {@link AccountValidator.validateNewAccount()} and creates the new account with {@link UserDatabaseAccessObject.create()}, then returns to the login page. On failure to validate, displays an error box with all relevant info.
-     * Called when the user clicks on {@link #validateBttn}.
-     */
+    public void back(){}
+
     @FXML
     public void validate(){
         try{
-            if(AccountValidator.validateNewAccount(nameField.getText(),emailField.getText(),ageField.getText(),psswdField.getText())){
-                UserDatabaseAccessObject.create(nameField.getText(),emailField.getText(),Integer.parseInt(ageField.getText()),HashingService.hash(psswdField.getText()));
-                back();
-            }
+            if(AccountValidator.validateNewAccount(nameField.getText(),emailField.getText(),ageField.getText(),psswdField.getText()))UserDatabaseAccessObject.create(nameField.getText(),emailField.getText(),Integer.parseInt(ageField.getText()),HashingService.hash(psswdField.getText()));
         }
         catch(InvalidFormatException e){
-            String message=I18n.translate("signup.invalidMessage");
-            Set<String> causes=e.getCauses();
-            if(causes.contains("name"))message+=I18n.translate("signup.invalidNameMessage");
-            if(causes.contains("email"))message+=I18n.translate("signup.invalidEmailMessage");
-            if(causes.contains("age"))message+=I18n.translate("signup.invalidAgeMessage");
-            if(causes.contains("psswd"))message+=I18n.translate("signup.invalidPsswdMessage");
-            SceneManager.showError(message,I18n.translate("signup.invalidTitle"));
+            // TODO code to show error box
         }
     }
-    /**
-     * Populates all text on the page, based on current Locale.
-     * Called at intialization and when the user switches language.
-     */
+
     private void populateText(){
         titleLbl.setText(I18n.translate("signup.titleLbl"));
         nameLbl.setText(I18n.translate("signup.nameLbl"));
@@ -94,4 +62,5 @@ public class SignupController {
         backBttn.setText(I18n.translate("signup.backBttn"));
         validateBttn.setText(I18n.translate("signup.validateBttn"));
     }
+
 }

@@ -5,19 +5,23 @@ import ca.mbernardin.dao.SubscriptionDatabaseAccessObject;
 import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.Session;
 import ca.mbernardin.model.Subscription;
-import ca.mbernardin.service.SceneManager;
-import ca.mbernardin.model.SubscriptionRow;
-
+import ca.mbernardin.service.SubscriptionRow;
+import javafx.beans.Observable;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.Locale;
 import java.util.Set;
 
@@ -56,8 +60,7 @@ public class MySubscriptionsController {
     }
     @FXML
     public void backButton(ActionEvent actionEvent) throws IOException {
-        // TODO figure this system out
-        SceneManager.setMain("TBD","TBD");
+        ChangeScenes(actionEvent, "TO_BE_DECIDED", "TO_BE_DECIDED");
     }
     @FXML
     public void refreshButton() {
@@ -87,5 +90,15 @@ public class MySubscriptionsController {
             if(conference != null) rows.add(new SubscriptionRow(subscription, conference));
         }
         return rows;
+    }
+
+    @FXML
+    public void ChangeScenes(ActionEvent event, String fxml, String title) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(fxml));
+        Scene scene = new Scene(fxmlLoader.load());
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setTitle(title);
+        stage.setScene(scene);
+        stage.show();
     }
 }
