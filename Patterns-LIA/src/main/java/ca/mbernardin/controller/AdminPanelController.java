@@ -8,6 +8,7 @@ import ca.mbernardin.i18n.I18n;
 import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.ConferenceRow;
 import ca.mbernardin.model.Session;
+import ca.mbernardin.service.SceneManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -49,7 +50,10 @@ public class AdminPanelController {
         initialize();
     }
     // TODO this system still needs to be figured out
-    @FXML public void logout(){}
+    @FXML public void logout(){
+        Session.clear();
+        SceneManager.setMain("login",I18n.translate("login.title"));
+    }
     @FXML public void createConf(){}
     @FXML public void editConf(){}
     @FXML public void deleteConf(){}
