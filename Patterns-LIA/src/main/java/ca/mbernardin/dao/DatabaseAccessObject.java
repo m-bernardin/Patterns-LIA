@@ -15,10 +15,21 @@ import ca.mbernardin.service.LoggingService;
 
 /**
  * DatabaseObject
+ * Generic DAO. Parent of all other DAOs. Provides general info, such as the location of the database file, and generally useful methods, such as intializeDatabase().
+ * @author Mathieu Bernardin
  */
 public class DatabaseAccessObject {
+    /**
+     * The absoulte project path of the sqlite database file.
+     */
     private static String fileLocation="src/main/resources/ca/mbernardin/database/database.db";
+    /**
+     * The target for sql {@link Connection}s.
+     */
     protected static String target="jdbc:sqlite:"+fileLocation;
+    /**
+     * Initliazes the database from <i>src/main/resources/ca/mbernardin/sql/schema.sql</i> and <i>src/main/resources/ca/mbernardin/sql/seed.sql</i>.
+     */
     public static boolean intializeDatabase(){
         try(Connection connection=DriverManager.getConnection(target);
             Statement executer=connection.createStatement();){
@@ -32,16 +43,18 @@ public class DatabaseAccessObject {
         }
         catch(IOException e1){
             LoggingService.logIO(e1);
-            System.out.println("**"+e1.getMessage());
             return false;
         }
         catch(SQLException e2){
             LoggingService.logSQL(e2);
-            System.out.println("**"+e2.getMessage());
             return false;
         }
-
     }
+    /**
+     * Parses a sql script file into a {@link List} of commands.
+     * @param file - the {@link File} to be read.
+     * @return List of commands parsed from the file.
+     */
     private static List<String> readFile(File file) throws FileNotFoundException{
         List<String> commands=new ArrayList<>();
         Scanner reader=new Scanner(file);
