@@ -1,6 +1,7 @@
 package ca.mbernardin.model;
 
 import java.sql.Date;
+import java.time.LocalDateTime;
 
 /**
  * Conference
@@ -9,6 +10,7 @@ public class Conference{
     private int conference_id;
     private String title;
     private int capacity;
+    // Theres a good chance this doesn't stay as sql.Date but I don't want to nor have time to decide what it should be at this time
     private Date start_date;
     private Date end_date;
     private String location;
@@ -20,7 +22,7 @@ public class Conference{
         this.end_date=end_date;
         this.location=location;
     }
-    public int getConferenceId() {
+     public int getConferenceId() {
         return conference_id;
     }
 

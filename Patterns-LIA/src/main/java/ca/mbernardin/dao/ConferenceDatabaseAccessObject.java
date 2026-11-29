@@ -16,14 +16,8 @@ import ca.mbernardin.service.LoggingService;
 
 /**
  * ConferenceDatabaseAccessObject
- * Allows other classes to access information from the Password table in the database.
- * @author Mathieu Bernardin
  */
 public class ConferenceDatabaseAccessObject extends DatabaseAccessObject{
-    /**
-     * Gets all registered conferences in the database.
-     * @return Set of all registered conferences; null if a connection error occurs.
-     */
     public static Set<Conference> getAll() {
     	try(Connection connection=DriverManager.getConnection(target);
             Statement query=connection.createStatement();
@@ -45,11 +39,6 @@ public class ConferenceDatabaseAccessObject extends DatabaseAccessObject{
             return null;
         }
     }
-    /**
-     * Searches for a conference with the provided ID.
-     * @param id - the ID to be searched for.
-     * @return the found {@link Conference}; null if none found.
-     */
     public static Conference getById(int id){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement query=connection.prepareStatement("SELECT * FROM Conference WHERE conference_id=?;");){
@@ -68,15 +57,6 @@ public class ConferenceDatabaseAccessObject extends DatabaseAccessObject{
             return null;
         }
     }
-    /**
-     * Adds a new conference to the database.
-     * @param title - the title of the new conference.
-     * @param capacity - the capacity of the new conference.
-     * @param start_date - the starting date of the new conference.
-     * @param end_date - the ending date of the new conference.
-     * @param location - the location of the new conference.
-     * @return true if succesful; false otherwise.
-     */
     public static boolean create(String title,int capacity,Date start_date,Date end_date,String location){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement inserter=connection.prepareStatement("INSERT INTO Conference(title,capacity,start_date,end_date,location) VALUES(?,?,?,?,?);");){
@@ -93,11 +73,6 @@ public class ConferenceDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
-    /**
-     * Deletes the conference with the specified ID.
-     * @param conference_id - the ID of the conference to be deleted.
-     * @return true if succesful; false otherwise.
-     */
     public static boolean removeById(int conference_id){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement remover=connection.prepareStatement("DELETE FROM Conference WHERE conference_id=?;");){
@@ -110,12 +85,6 @@ public class ConferenceDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
-    /**
-     * Updates the title of a conference.
-     * @param conference_id - the ID of the target conference.
-     * @param title - the new title.
-     * @return true if succesful; false otherwise.
-     */
     public static boolean updateTitle(int conference_id,String title){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement updater=connection.prepareStatement("UPDATE Conference SET title=? WHERE conference_id=?;");){
@@ -129,12 +98,6 @@ public class ConferenceDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
-    /**
-     * Updates the capacity of a conference.
-     * @param conference_id - the ID of the target conference.
-     * @param capacity - the new capacity.
-     * @return true if succesful; false otherwise.
-     */
     public static boolean updateCapacity(int conference_id,int capacity){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement updater=connection.prepareStatement("UPDATE Conference SET capacity=? WHERE conference_id=?;");){
@@ -148,12 +111,6 @@ public class ConferenceDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
-    /**
-     * Updates the starting date of a conference.
-     * @param conference_id - the ID of the target conference.
-     * @param start_date - the new starting date.
-     * @return true if succesful; false otherwise.
-     */
     public static boolean updateStartDate(int conference_id,Date start_date){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement updater=connection.prepareStatement("UPDATE Conference SET start_date=? WHERE conference_id=?;");){
@@ -167,12 +124,6 @@ public class ConferenceDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
-    /**
-     * Updates the ending date of a conference.
-     * @param conference_id - the ID of the target conference.
-     * @param end_date - the new ending date.
-     * @return true if succesful; false otherwise.
-     */
     public static boolean updateEndDate(int conference_id,Date end_date){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement updater=connection.prepareStatement("UPDATE Conference SET end_date=? WHERE conference_id=?;");){
@@ -186,12 +137,6 @@ public class ConferenceDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
-    /**
-     * Updates the location of a conference.
-     * @param conference_id - the ID of the target conference.
-     * @param location - the new location.
-     * @return true if succesful; false otherwise.
-     */
     public static boolean updateLocation(int conference_id,String location){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement updater=connection.prepareStatement("UPDATE Conference SET location=? WHERE conference_id=?;");){

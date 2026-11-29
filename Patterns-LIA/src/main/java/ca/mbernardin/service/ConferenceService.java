@@ -1,8 +1,6 @@
 package ca.mbernardin.service;
-
 import java.time.LocalDate;
 import java.sql.Date;
-
 import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
 
 /**
@@ -45,6 +43,10 @@ public class ConferenceService {
    public static boolean updateConference(int conferenceId, String title, int capacity,LocalDate startDate, LocalDate endDate, String location) {
        if (conferenceId == -1 || !isValidCapacity(capacity)|| !isValidDate(startDate, endDate)|| title == null || title.trim().isEmpty()|| location == null || location.trim().isEmpty()) {
            return false;
+       }
+       int registered = ParticipantService.countRegistered(conferenceId);
+       if(registered ==-1 || capacity < registered) {
+    	   return false;
        }
        boolean isUpdate= ConferenceDatabaseAccessObject.updateTitle(conferenceId, title) && ConferenceDatabaseAccessObject.updateCapacity(conferenceId, capacity)
                && ConferenceDatabaseAccessObject.updateStartDate(conferenceId, Date.valueOf(startDate))&& ConferenceDatabaseAccessObject.updateEndDate(conferenceId, Date.valueOf(endDate)) 
