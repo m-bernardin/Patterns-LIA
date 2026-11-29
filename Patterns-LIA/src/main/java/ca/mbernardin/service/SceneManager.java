@@ -35,6 +35,12 @@ public class SceneManager {
         stage.show();
         activeStages.put(target,stage);
     }
+    public static void closeWindow(String target){
+        if(activeStages.containsKey(target))return;
+        Stage targetStage=activeStages.get(target);
+        targetStage.close();
+        activeStages.remove(target);
+    }
     public static Parent loadScene(String target){
         try{
             return new FXMLLoader(App.class.getResource(target+".fxml")).load();
