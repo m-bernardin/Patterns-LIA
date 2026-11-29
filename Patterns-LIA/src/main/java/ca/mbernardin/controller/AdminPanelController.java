@@ -64,8 +64,17 @@ public class AdminPanelController {
             SceneManager.showError(I18n.translate("exceptions.duplicateStageMessage"),I18n.translate("exceptions.duplicateStageTitle"));
         }
     }
-    // TODO figure out how this works with Manal
-    @FXML public void editConf(){}
+    @FXML public void editConf(){
+        try{
+            SceneManager.openWindow("createEditConference",I18n.translate("createEditConference.title"));
+        }
+        catch(DuplicateStageException e){
+            LoggingService.logDuplicateStage(e);
+            SceneManager.showError(I18n.translate("exceptions.duplicateStageMessage"),I18n.translate("exceptions.duplicateStageTitle"));
+        }
+        CreateEditConferenceController ctrl=(CreateEditConferenceController)SceneManager.getController("createEditConference");
+        ctrl.loadConference(confTable.getSelectionModel().getSelectedItem().getRaw());
+    }
     @FXML public void deleteConf(){
         if(ConferenceDatabaseAccessObject.removeById(confTable.getSelectionModel().getSelectedItem().getConferenceId()))SceneManager.showError(I18n.translate("confDAO.badRemoveMessage"),I18n.translate("confDAO.badRemoveTitle"));
         loadTable();
