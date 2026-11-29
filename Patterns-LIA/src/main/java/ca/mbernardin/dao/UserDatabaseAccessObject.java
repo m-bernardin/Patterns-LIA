@@ -14,8 +14,14 @@ import ca.mbernardin.service.LoggingService;
 
 /**
  * UsersDatabaseObject
+ * Allows other classes to access information from the User table in the database.
+ * @author Mathieu Bernardin
  */
 public class UserDatabaseAccessObject extends DatabaseAccessObject{
+    /**
+     * Gets all users registered in the database.
+     * @return Set of all registered users; null if an error connecting to the database occurs.
+     */
     public static Set<User> getAll(){
         try(Connection connection=DriverManager.getConnection(target);
             Statement query=connection.createStatement();
@@ -36,6 +42,11 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
             return null;
         }
     }
+    /**
+     * Gets the {@link ca.mbernardin.model.User} with the provided ID.
+     * @param id - the ID of the User to be found.
+     * @return the found user; null if they cannot be found.
+     */
     public static User getById(int id){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement query=connection.prepareStatement("SELECT * FROM User WHERE user_id=?;");){
@@ -53,6 +64,11 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
             return null;
         }
     }
+    /**
+     * Removes the {@link ca.mbernardin.model.User} with the specified ID from the database.
+     * @param id - the ID of the User to be removed.
+     * @return true if succesful; false otherwise.
+     */
     public static boolean removeById(int id){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement userTableRemover=connection.prepareStatement("DELETE FROM User WHERE user_id=?;");){
@@ -65,13 +81,20 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
+    /**
+     * Adds a user to the database.
+     * @param full_name - the full name of the new user.
+     * @param email - the email of the new user.
+     * @param age - the age of the new user.
+     * @param hashedPassword - the password of the new user, should be pre-hashed.
+     * @return true if succesful; false otherwise.
+     */
     public static boolean create(String full_name,String email,int age,String hashedPassword){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement inserter=connection.prepareStatement("INSERT INTO User(full_name,email,age) VALUES(?,?,?,'Participant');");){
                 inserter.setString(1,full_name);
                 inserter.setString(2,email);
                 inserter.setInt(3,age);
-                // TODO this should probably be in a procedure
                 inserter.executeUpdate();
                 PasswordDatabaseAccessObject.create(getIdByEmail(email),hashedPassword);
                 return true;
@@ -81,6 +104,11 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
+    /**
+     * Gets the ID of the user with the provided email.
+     * @param email - the email of the user to be searched for.
+     * @return the ID of the found user; -1 if none was found.
+     */
     public static int getIdByEmail(String email){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement query=connection.prepareStatement("SELECT user_id FROM User WHERE email=?;");){
@@ -96,6 +124,12 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
             return -1;
         }
     }
+    /**
+     * Updates the full name of the specified user.
+     * @param user_id - the ID of the target user.
+     * @param full_name - the new full name.
+     * @return true if succesful; false otherwise.
+     */
     public static boolean updateFullName(int user_id, String full_name){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement updater=connection.prepareStatement("UPDATE User SET full_name=? WHERE user_id=?;");){
@@ -109,6 +143,12 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
+    /**
+     * Updates the email of the specified user.
+     * @param user_id - the ID of the target user.
+     * @param email - the new email.
+     * @return true if succesful; false otherwise.
+     */
     public static boolean updateEmail(int user_id, String email){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement updater=connection.prepareStatement("UPDATE User SET email=? WHERE user_id=?;");){
@@ -122,6 +162,12 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
             return false;
         }
     }
+    /**
+     * Updates the age of the specified user.
+     * @param user_id - the ID of the target user.
+     * @param age - the new age.
+     * @return true if succesful; false otherwise.
+     */
     public static boolean updateAge(int user_id, int age){
         try(Connection connection=DriverManager.getConnection(target);
             PreparedStatement updater=connection.prepareStatement("UPDATE User SET age=? WHERE user_id=?;");){
