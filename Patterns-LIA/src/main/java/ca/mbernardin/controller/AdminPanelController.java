@@ -68,6 +68,7 @@ public class AdminPanelController {
     @FXML public void editConf(){}
     @FXML public void deleteConf(){
         if(ConferenceDatabaseAccessObject.removeById(confTable.getSelectionModel().getSelectedItem().getConferenceId()))SceneManager.showError(I18n.translate("confDAO.badRemoveMessage"),I18n.translate("confDAO.badRemoveTitle"));
+        loadTable();
     }
     @FXML public void refreshConfs(){
         loadTable();
