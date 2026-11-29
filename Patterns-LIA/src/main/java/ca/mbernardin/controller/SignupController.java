@@ -1,10 +1,13 @@
 package ca.mbernardin.controller;
 
+import java.util.Set;
+
 import ca.mbernardin.dao.UserDatabaseAccessObject;
 import ca.mbernardin.i18n.I18n;
 import ca.mbernardin.model.Session;
 import ca.mbernardin.service.AccountValidator;
 import ca.mbernardin.service.HashingService;
+import ca.mbernardin.service.SceneManager;
 import ca.mbernardin.service.exceptions.InvalidFormatException;
 
 import javafx.fxml.FXML;
@@ -50,7 +53,13 @@ public class SignupController {
             if(AccountValidator.validateNewAccount(nameField.getText(),emailField.getText(),ageField.getText(),psswdField.getText()))UserDatabaseAccessObject.create(nameField.getText(),emailField.getText(),Integer.parseInt(ageField.getText()),HashingService.hash(psswdField.getText()));
         }
         catch(InvalidFormatException e){
-            // TODO code to show error box
+            String message=I18n.translate("signup.invalidMessage");
+            Set<String> causes=e.getCauses();
+            if(causes.contains("name"))message+=I18n.translate("signup.invalidNameMessage");
+            if(causes.contains("email"))message+=I18n.translate("signup.invalidEmailMessage");
+            if(causes.contains("age"))message+=I18n.translate("signup.invalidAgeMessage");
+            if(causes.contains("psswd"))message+=I18n.translate("signup.invalidPsswdMessage");
+            SceneManager.showError(message,I18n.translate("signup.invalidTitle"));
         }
     }
 
