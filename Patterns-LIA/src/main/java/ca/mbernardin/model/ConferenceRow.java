@@ -14,4 +14,5 @@ public class ConferenceRow {
     public Date getStartDate(){return conference.getStartDate();}
     public Date getEndDate(){return conference.getEndDate();}
     public String getLocation(){return conference.getLocation();}
+    public Conference getRaw(){return conference;}
 }
