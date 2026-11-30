@@ -23,8 +23,7 @@ public class HashingService{
             digest=MessageDigest.getInstance("SHA-256");
         }
         catch(NoSuchAlgorithmException e){
-            // TODO implement this method in service.LoggingService
-            // LoggingService.logCrypto(e);
+            LoggingService.logCrypto(e);
             return null;
         }
         byte[] hash=digest.digest(plaintext.getBytes());

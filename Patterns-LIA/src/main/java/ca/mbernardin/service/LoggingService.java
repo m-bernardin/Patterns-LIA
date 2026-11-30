@@ -8,6 +8,7 @@ import ca.mbernardin.service.exceptions.DuplicateStageException;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.security.NoSuchAlgorithmException;
 
 /**
  * Logger
@@ -34,5 +35,8 @@ public class LoggingService {
     }
     public static void logDuplicateStage(DuplicateStageException e){
         log(String.format("DuplicateStageException\n%s",e.getStackTrace().toString()));
+    }
+    public static void logCrypto(NoSuchAlgorithmException e){
+        log(String.format("NoSuchAlgorithmException\n%s",e.getStackTrace().toString()));
     }
 }
