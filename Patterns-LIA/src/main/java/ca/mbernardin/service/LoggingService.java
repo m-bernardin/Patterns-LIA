@@ -2,6 +2,9 @@ package ca.mbernardin.service;
 
 import java.sql.SQLException;
 import java.time.LocalDateTime;
+
+import ca.mbernardin.service.exceptions.DuplicateStageException;
+
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -28,5 +31,8 @@ public class LoggingService {
     }
     public static void logIO(IOException e){
         log(String.format("IO Exception: %s\n%s",e.getLocalizedMessage(),e.getStackTrace()));
+    }
+    public static void logDuplicateStage(DuplicateStageException e){
+        log(String.format("DuplicateStageException\n%s",e.getStackTrace().toString()));
     }
 }
