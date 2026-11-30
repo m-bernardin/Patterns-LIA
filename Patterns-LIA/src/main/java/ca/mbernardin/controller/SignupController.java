@@ -2,12 +2,10 @@ package ca.mbernardin.controller;
 
 import java.util.Set;
 
-import ca.mbernardin.dao.UserDatabaseAccessObject;
 import ca.mbernardin.i18n.I18n;
 import ca.mbernardin.model.Session;
-import ca.mbernardin.service.AccountValidator;
-import ca.mbernardin.service.HashingService;
 import ca.mbernardin.service.SceneManager;
+import ca.mbernardin.service.UserService;
 import ca.mbernardin.service.exceptions.InvalidFormatException;
 
 import javafx.fxml.FXML;
@@ -66,9 +64,8 @@ public class SignupController {
     @FXML
     public void validate(){
         try{
-            if(AccountValidator.validateNewAccount(nameField.getText(),emailField.getText(),ageField.getText(),psswdField.getText())){
-                UserDatabaseAccessObject.create(nameField.getText(),emailField.getText(),Integer.parseInt(ageField.getText()),HashingService.hash(psswdField.getText()));
-                back();
+            if(UserService.serviceCreateAccount(nameField.getText(),emailField.getText(),ageField.getText(),psswdField.getText())){
+                SceneManager.showInfo(I18n.translate("signup.createSuccessMessage"),I18n.translate("signup.createSuccessTitle"));
             }
         }
         catch(InvalidFormatException e){
