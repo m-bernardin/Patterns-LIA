@@ -4,7 +4,7 @@ import ca.mbernardin.dao.UserDatabaseAccessObject;
 import ca.mbernardin.model.Session;
 import ca.mbernardin.model.User;
 import ca.mbernardin.service.UserService;
-import javafx.application.Application;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,7 +12,6 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import org.w3c.dom.Text;
 
 import java.io.IOException;
 
@@ -23,9 +22,6 @@ public class MyProfileController {
     private TextField email_tf;
     @FXML
     private TextField age_tf;
-
-    //private final UserService us = new UserService();
-    //private final UserDatabaseAccessObject userdao = new UserDatabaseAccessObject();
 
     private User currentUser;
 

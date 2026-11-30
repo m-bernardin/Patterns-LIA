@@ -6,7 +6,7 @@ import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.Session;
 import ca.mbernardin.model.Subscription;
 import ca.mbernardin.service.SubscriptionRow;
-import javafx.beans.Observable;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -21,7 +21,6 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.Locale;
 import java.util.Set;
 
