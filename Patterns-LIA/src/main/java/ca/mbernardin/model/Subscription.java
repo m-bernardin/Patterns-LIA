@@ -29,5 +29,9 @@ public class Subscription {
 	public boolean isWaitinglist_status() {
 		return waitinglist_status;
 	}
+
+	public int getSubscription_id() {
+		return subscription_id;
+	}
 	 
 }
