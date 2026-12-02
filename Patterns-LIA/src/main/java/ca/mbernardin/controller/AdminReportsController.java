@@ -2,6 +2,7 @@ package ca.mbernardin.controller;
 
 import java.awt.Button;
 
+import ca.mbernardin.model.ReportRow;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
@@ -14,9 +15,9 @@ import javafx.scene.control.TableView;
 public class AdminReportsController {
     @FXML private Label titleLbl;
     @FXML private Label reportSelectLbl;
-    @FXML private ChoiceBox reportSelector;
+    @FXML private ChoiceBox<String> reportSelector;
     @FXML private Label typeSelectLbl;
-    @FXML private ChoiceBox typeSelector;
+    @FXML private ChoiceBox<String> typeSelector;
     @FXML private Button loadBttn;
     @FXML private Label tableTitleLbl;
     @FXML private TableView<ReportRow> reportsTable;
