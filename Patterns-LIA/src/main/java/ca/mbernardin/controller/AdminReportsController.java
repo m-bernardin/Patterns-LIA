@@ -1,0 +1,34 @@
+package ca.mbernardin.controller;
+
+import java.awt.Button;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+
+/**
+ * AdminReportsController
+ */
+public class AdminReportsController {
+    @FXML private Label titleLbl;
+    @FXML private Label reportSelectLbl;
+    @FXML private ChoiceBox reportSelector;
+    @FXML private Label typeSelectLbl;
+    @FXML private ChoiceBox typeSelector;
+    @FXML private Button loadBttn;
+    @FXML private Label tableTitleLbl;
+    @FXML private TableView<ReportRow> reportsTable;
+    @FXML private TableColumn<ReportRow,Integer> idCol;
+    @FXML private TableColumn<ReportRow,Integer> capacityCol;
+    @FXML private TableColumn<ReportRow,Integer> confirmedCol;
+    @FXML private TableColumn<ReportRow,Integer> availableCol;
+    @FXML private Button backBttn;
+    @FXML
+    public void initialize(){}
+    @FXML
+    public void loadReport(){}
+    @FXML
+    public void back(){}
+}
