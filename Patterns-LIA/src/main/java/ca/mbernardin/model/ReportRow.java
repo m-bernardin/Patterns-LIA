@@ -12,5 +12,5 @@ public class ReportRow {
     public int getId(){return conf.getConferenceId()}
     public int getCapacity(){return conf.getCapacity();}
     public int getConfirmed(){return SubscriptionDatabaseAccessObject.getConfirmedSubscribers(this.getId()).size();}
-    public int getAvailable(){}
+    public int getAvailable(){return this.getCapacity()-this.getConfirmed();}
 }
