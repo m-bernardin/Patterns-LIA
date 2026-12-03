@@ -5,7 +5,7 @@ import ca.mbernardin.dao.SubscriptionDatabaseAccessObject;
 import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.Session;
 import ca.mbernardin.model.Subscription;
-import ca.mbernardin.service.SubscriptionRow;
+import ca.mbernardin.model.SubscriptionRow;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
