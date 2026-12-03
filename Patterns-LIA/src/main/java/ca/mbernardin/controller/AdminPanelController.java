@@ -54,7 +54,7 @@ public class AdminPanelController {
         loadTable();
     }
     /**
-     * Toggles the displayed lannguage.
+     * Toggles the displayed language.
      * Called when the user clicks on {@link #langSwitchBttn}.
      */
     @FXML public void switchLang(){

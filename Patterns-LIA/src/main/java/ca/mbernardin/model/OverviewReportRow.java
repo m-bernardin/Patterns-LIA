@@ -3,11 +3,11 @@ package ca.mbernardin.model;
 import ca.mbernardin.dao.SubscriptionDatabaseAccessObject;
 
 /**
- * ReportRow
+ * OverviewReportRow
  * Models a conference row displayed in the AdminReports page.
  * @author Mathieu Bernardin
  */
-public class ReportRow {
+public class OverviewReportRow{
     /**
      * Holds the conference this row models.
      */
@@ -15,7 +15,7 @@ public class ReportRow {
     /**
      * Constructor which initializes {@link #conf}.
      */
-    public ReportRow(Conference conf){this.conf=conf;}
+    public OverviewReportRow(Conference conf){this.conf=conf;}
     /**
      * Gets the ID of the modeled conference.
      * @return {@link #conf}'s ID. 
@@ -27,7 +27,7 @@ public class ReportRow {
      */
     public int getCapacity(){return conf.getCapacity();}
     /**
-     * Gets the number of confirmed (non-waitlisted) particpants for the modeled conference.
+     * Gets the number of confirmed (non-waitlisted) participants for the modeled conference.
      * @return {@link #conf}'s number of confirmed subscribers.
      */
     public int getConfirmed(){return SubscriptionDatabaseAccessObject.getConfirmedSubscribers(this.getId()).size();}

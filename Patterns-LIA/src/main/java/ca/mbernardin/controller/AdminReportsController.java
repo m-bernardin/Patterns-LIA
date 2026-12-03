@@ -27,7 +27,12 @@ public class AdminReportsController {
     @FXML private TableColumn<ReportRow,Integer> availableCol;
     @FXML private Button backBttn;
     @FXML
-    public void initialize(){}
+    public void initialize(){
+        loadReportSelector();
+        loadTypeSelector();
+        setupTable();
+        loadTable();
+    }
     @FXML
     public void loadReport(){}
     @FXML
