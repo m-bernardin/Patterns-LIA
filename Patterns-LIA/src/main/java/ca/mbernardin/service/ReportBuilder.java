@@ -17,7 +17,7 @@ import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.OccupancyReportRow;
 import ca.mbernardin.model.OverviewReportRow;
 import ca.mbernardin.model.ReportRow;
-import ca.mbernardin.model.ReportTypes;
+import ca.mbernardin.model.ReportType;
 import ca.mbernardin.model.SubscriberReportRow;
 import ca.mbernardin.model.SubscriptionReportRow;
 import ca.mbernardin.model.UnregisteredReportRow;
@@ -32,7 +32,7 @@ public class ReportBuilder{
     private int userId;
     public void setConfId(int confId){this.confId=confId;}
     public void setUserId(int userId){this.userId=userId;}
-    public TableView<ReportRow> buildReport(ReportTypes type){
+    public TableView<ReportRow> buildReport(ReportType type){
         TableView<ReportRow> tableView=new TableView<>();
         TableColumn<ReportRow,String> idCol=new TableColumn<>();
         TableColumn<ReportRow,String> param1Col=new TableColumn<>();
@@ -90,7 +90,7 @@ public class ReportBuilder{
             case UNREGISTERED:
                 ObservableList<ReportRow> unregisteredReports=FXCollections.observableArrayList();
                 Set<Conference> unregisteredConferences=ConferenceDatabaseAccessObject.getUnregsitered();
-                for(Conference conference:unregisteredConferences)unregisteredConferences.add(new UnregisteredReportRow(conference));
+                for(Conference conference:unregisteredConferences)unregisteredReports.add(new UnregisteredReportRow(conference));
                 unregisteredReports.sort(Comparator.comparingInt(ReportRow::getId));
                 tableView.setItems(unregisteredReports);
                 break;
