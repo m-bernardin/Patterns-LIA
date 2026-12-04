@@ -2,52 +2,63 @@ package ca.mbernardin.controller;
 
 import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
 import ca.mbernardin.dao.SubscriptionDatabaseAccessObject;
+import ca.mbernardin.i18n.I18n;
 import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.Session;
 import ca.mbernardin.model.Subscription;
 import ca.mbernardin.model.SubscriptionRow;
 import ca.mbernardin.service.SceneManager;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.stage.Stage;
 
-import java.io.IOException;
 import java.util.Locale;
 import java.util.Set;
 
+/**
+ * MySubscriptionsController
+ * Controller class for mySubscription.fxml.
+ * @author Mohammad
+ */
+
 public class MySubscriptionsController {
-    @FXML
-    private ChoiceBox<Locale> languageField;
-    @FXML
-    private TableView<SubscriptionRow> subsTable;
-    @FXML
-    private TableColumn<SubscriptionRow, String> idCol;
-    @FXML
-    private TableColumn<SubscriptionRow, String> conferencesCol;
-    @FXML
-    private TableColumn<SubscriptionRow, java.sql.Date> startDateCol;
-    @FXML
-    private TableColumn<SubscriptionRow, java.sql.Date> endDateCol;
-    @FXML
-    private TableColumn<SubscriptionRow, String> statusCol;
+    @FXML private ChoiceBox<Locale> languageField;
+    @FXML private TableView<SubscriptionRow> subsTable;
+    @FXML private TableColumn<SubscriptionRow, String> idCol;
+    @FXML private TableColumn<SubscriptionRow, String> conferencesCol;
+    @FXML private TableColumn<SubscriptionRow, java.sql.Date> startDateCol;
+    @FXML private TableColumn<SubscriptionRow, java.sql.Date> endDateCol;
+    @FXML private TableColumn<SubscriptionRow, String> statusCol;
+
+    @FXML private Label titleLbl;
+    @FXML private Label tableTitleLbl;
+    @FXML private Button cancelBttn;
+    @FXML private Button backBttn;
+    @FXML private Button refreshBttn;
 
     private final ObservableList<SubscriptionRow> subscriptions = FXCollections.observableArrayList();
-    private Session session = Session.getInstance();
 
+    /**
+     * Initializes this controller: sets up the table, the language selector,
+     * populates text, and loads the current user's subscriptions.
+     */
     @FXML
     void initialize() {
-
         languageField.getItems().addAll(Locale.ENGLISH, Locale.FRENCH);
         languageField.setValue(Session.getLocale());
+        languageField.valueProperty().addListener((obs, oldV, newV) -> {
+            if (newV == null || newV.equals(oldV)) return;
+            Session.setLocale(newV);
+            SceneManager.setMain("mySubscription", I18n.translate("mySubscriptions.titleLbl"));
+        });
 
         idCol.setCellValueFactory(new PropertyValueFactory<>("conferenceId"));
         conferencesCol.setCellValueFactory(new PropertyValueFactory<>("conference"));
@@ -56,49 +67,121 @@ public class MySubscriptionsController {
         statusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
 
         subsTable.setItems(subscriptions);
+
+        populateText();
         refreshButton();
     }
-    @FXML
-    public void backButton(ActionEvent actionEvent) throws IOException {
-        SceneManager.loadScene("ca/mbernardin/view/participatePanel.fxml");
+
+    /**
+     * Populates all static text on the page, based on current Locale.
+     */
+    private void populateText() {
+        titleLbl.setText(I18n.translate("mySubscriptions.titleLbl"));
+        tableTitleLbl.setText(I18n.translate("mySubscriptions.tableTitleLbl"));
+        idCol.setText(I18n.translate("mySubscriptions.idCol"));
+        conferencesCol.setText(I18n.translate("mySubscriptions.conferencesCol"));
+        startDateCol.setText(I18n.translate("mySubscriptions.startDateCol"));
+        endDateCol.setText(I18n.translate("mySubscriptions.endDateCol"));
+        statusCol.setText(I18n.translate("mySubscriptions.statusCol"));
+        cancelBttn.setText(I18n.translate("mySubscriptions.cancelBttn"));
+        backBttn.setText(I18n.translate("mySubscriptions.backBttn"));
+        refreshBttn.setText(I18n.translate("mySubscriptions.refreshBttn"));
     }
+
+    /**
+     * Returns to the participant panel.
+     * Called when the user clicks on {@link #backBttn}.
+     */
+    @FXML
+    public void backButton(ActionEvent actionEvent) {
+        SceneManager.setMain("participatePanel", I18n.translate("participant.title"));
+    }
+
+    /**
+     * Reloads the current user's subscriptions from the database.
+     * Called at initialization and by {@link #refreshBttn}.
+     */
     @FXML
     public void refreshButton() {
         subscriptions.setAll(loadRows());
     }
+
+    /**
+     * Cancels the selected waiting-list subscription.
+     * Called when the user clicks on {@link #cancelBttn}.
+     */
     @FXML
     public void cancelSubscriptionButton() {
         SubscriptionRow selected = subsTable.getSelectionModel().getSelectedItem();
-        if(selected == null) return;
-        int userId = session.getCurrentUserId();
-        if(userId < 0) return;
+        if (selected == null) {
+            SceneManager.showError(
+                    I18n.translate("mySubscriptions.selectSubscription"),
+                    I18n.translate("mySubscriptions.errorTitle"));
+            return;
+        }
+        int userId = Session.getCurrentUserId();
+        if (userId < 0) {
+            SceneManager.showError(
+                    I18n.translate("mySubscriptions.notLoggedIn"),
+                    I18n.translate("mySubscriptions.errorTitle"));
+            return;
+        }
 
-        SubscriptionDatabaseAccessObject.removeFromWaitingList(userId, selected.getConferenceId());
+        int conferenceId = selected.getConferenceId();
+
+        if (!isOnWaitlist(userId, conferenceId)) {
+            SceneManager.showError(
+                    I18n.translate("mySubscriptions.cancelConfirmedNotAllowed"),
+                    I18n.translate("mySubscriptions.errorTitle"));
+            return;
+        }
+
+        boolean removed = SubscriptionDatabaseAccessObject
+                .removeFromWaitingList(userId, conferenceId);
+        if (removed) {
+            SceneManager.showInfo(
+                    I18n.translate("mySubscriptions.cancelSuccess"),
+                    I18n.translate("mySubscriptions.infoTitle"));
+        } else {
+            SceneManager.showError(
+                    I18n.translate("mySubscriptions.cancelFailure"),
+                    I18n.translate("mySubscriptions.errorTitle"));
+        }
         refreshButton();
     }
 
-    private ObservableList<SubscriptionRow> loadRows() {
-        ObservableList<SubscriptionRow> rows = FXCollections.observableArrayList();
-        int userId = session.getCurrentUserId();
-        if(userId < 0) return rows;
-
+    /**
+     * Checks whether the given user is on the waiting list for the given conference.
+     */
+    private boolean isOnWaitlist(int userId, int conferenceId) {
         Set<Subscription> all = SubscriptionDatabaseAccessObject.getAll();
-        if(all == null) return rows;
-        for(Subscription subscription : all) {
-            if(subscription.getUser_id() != userId) continue;
-            Conference conference = ConferenceDatabaseAccessObject.getById(subscription.getConference_id());
-            if(conference != null) rows.add(new SubscriptionRow(subscription, conference));
+        if (all == null) return false;
+        for (Subscription s : all) {
+            if (s.getUser_id() == userId
+                    && s.getConference_id() == conferenceId
+                    && s.isWaitinglist_status()) {
+                return true;
+            }
         }
-        return rows;
+        return false;
     }
 
-    @FXML
-    public void ChangeScenes(ActionEvent event, String fxml, String title) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(fxml));
-        Scene scene = new Scene(fxmlLoader.load());
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setTitle(title);
-        stage.setScene(scene);
-        stage.show();
+    /**
+     * Builds a list of subscription rows for the current user.
+     */
+    private ObservableList<SubscriptionRow> loadRows() {
+        ObservableList<SubscriptionRow> rows = FXCollections.observableArrayList();
+        int userId = Session.getCurrentUserId();
+        if (userId < 0) return rows;
+
+        Set<Subscription> all = SubscriptionDatabaseAccessObject.getAll();
+        if (all == null) return rows;
+        for (Subscription subscription : all) {
+            if (subscription.getUser_id() != userId) continue;
+            Conference conference =
+                    ConferenceDatabaseAccessObject.getById(subscription.getConference_id());
+            if (conference != null) rows.add(new SubscriptionRow(subscription, conference));
+        }
+        return rows;
     }
 }
