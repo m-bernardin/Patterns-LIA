@@ -6,6 +6,7 @@ import java.util.Comparator;
 import ca.mbernardin.i18n.I18n;
 import ca.mbernardin.model.ReportRow;
 import ca.mbernardin.model.ReportType;
+import ca.mbernardin.model.Session;
 import ca.mbernardin.service.ConferenceService;
 import ca.mbernardin.service.ReportBuilder;
 import ca.mbernardin.service.SceneManager;
@@ -35,6 +36,10 @@ public class AdminReportsController {
     private ReportBuilder reportBuilder=new ReportBuilder();
     @FXML
     public void initialize(){
+        if(!Session.getCurrentUser().getUsertype().equals("Administrator")){
+            SceneManager.showError(I18n.translate("alerts.accessDeniedMessage"),I18n.translate("alerts.accessDeniedTitle"));
+            back();
+        }
         loadReportSelector();
         setTable(ReportType.OVERVIEW);
     }

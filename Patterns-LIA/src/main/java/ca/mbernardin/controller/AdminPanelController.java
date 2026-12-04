@@ -49,6 +49,10 @@ public class AdminPanelController {
      * Automatically called when adminPanel.fxml is loaded.
      */
     @FXML public void initialize(){
+        if(!Session.getCurrentUser().getUsertype().equals("Administrator")){
+            SceneManager.showError(I18n.translate("alerts.accessDeniedMessage"),I18n.translate("alerts.accessDeniedTitle"));
+            logout();
+        }
         populateText();
         setupTable();
         loadTable();
