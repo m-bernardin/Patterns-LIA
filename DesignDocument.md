@@ -46,8 +46,6 @@ The view folder contains seven application screens and two supporting FXML files
 | participatePanel.fxml | ParticipantController | Browse conferences, register and join waiting lists. |
 | myProfile.fxml | MyProfileController | View and update personal information. |
 | mySubscription.fxml | MySubscriptionsController | Display the participant's subscriptions. |
-| TEMPLATE.fxml | — | Reusable layout template. |
-| Test.fxml | — | Supporting test layout. |
 
 ### How a request travels through the application
 
