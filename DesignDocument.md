@@ -150,8 +150,20 @@ classDiagram
 
 The private constructor prevents other classes from creating Session objects. All seven controllers, UserService and I18n use the session. The login, participant and create/edit controllers obtain the singleton through getInstance(). Other classes use its static methods directly. In the current implementation the user and locale are stored in static fields. Logging out clears the current user without deleting the account.
 
-### Second design pattern
+### Simple Factory approach — administrative reports
 
+In the creating-admin-reports branch, ReportBuilder uses buildReport(ReportTypes type) to create a report table based on the selected type. Its switch statement constructs OverviewReportRow or SubscriberReportRow objects and adds them to the table. This centralizes report construction instead of repeating it in the interface.
+
+```mermaid
+flowchart LR
+    T[ReportTypes] --> B[ReportBuilder: buildReport]
+    B --> O[OverviewReportRow]
+    B --> S[SubscriberReportRow]
+    O --> R[TableView of ReportRow]
+    S --> R
+```
+
+This is a factory-style implementation in the separate reports branch; the overview and subscribers cases are present in the supplied code.
 
 ## 4. Data Structures and Stream Operations
 
@@ -181,17 +193,11 @@ For the waiting list, we filter the subscriptions for the selected conference, s
 
 We used JUnit and Maven to test our project. Each member wrote tests for their assigned features. Our tests cover validation, service methods and database operations.
 
-### Manal
-
 LoginServiceTest, ConferenceServiceTest and ParticipantServiceTest.
 
-![Manal's Maven test results](images/manal-tests.png)
+<img width="252" height="122" alt="Screenshot 2026-11-05 at 7 12 14 PM" src="https://github.com/user-attachments/assets/2df0ed20-b835-4223-864e-ca8b8abd51db" />
 
 All 18 service tests passed in this individual test run. This screenshot does not represent the full integrated test suite. Subscription DAO tests are also part of Manal's assigned database testing work.
-
-### Mathieu
-
-### Mohammad
 
 ## 6. Team Responsibilities
 
