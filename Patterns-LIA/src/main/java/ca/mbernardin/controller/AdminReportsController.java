@@ -98,4 +98,12 @@ public class AdminReportsController {
         }
         reportsTable=reportBuilder.buildReport(type);
     }
+    private void populateText(){
+        titleLbl.setText(I18n.translate("adminReports.titleLbl"));
+        reportSelectLbl.setText(I18n.translate("adminReports.reportSelectLbl"));
+        typeSelectLbl.setText(I18n.translate("adminReports.typeSelectLbl"));
+        loadBttn.setText(I18n.translate("adminReports.loadBttn"));
+        tableTitleLbl.setText(I18n.translate("adminReports.tableTitleLbl"));
+        backBttn.setText(I18n.translate("adminReports.backBttn"));
+    }
 }
