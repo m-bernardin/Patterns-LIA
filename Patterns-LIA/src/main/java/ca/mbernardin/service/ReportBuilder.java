@@ -20,6 +20,7 @@ import ca.mbernardin.model.ReportRow;
 import ca.mbernardin.model.ReportTypes;
 import ca.mbernardin.model.SubscriberReportRow;
 import ca.mbernardin.model.SubscriptionReportRow;
+import ca.mbernardin.model.UnregisteredReportRow;
 import ca.mbernardin.model.User;
 import ca.mbernardin.model.WaitlistReportRow;
 
@@ -87,6 +88,11 @@ public class ReportBuilder{
                 // TODO code to set column names
                 break;
             case UNREGISTERED:
+                ObservableList<ReportRow> unregisteredReports=FXCollections.observableArrayList();
+                Set<Conference> unregisteredConferences=ConferenceDatabaseAccessObject.getUnregsitered();
+                for(Conference conference:unregisteredConferences)unregisteredConferences.add(new UnregisteredReportRow(conference));
+                unregisteredReports.sort(Comparator.comparingInt(ReportRow::getId));
+                tableView.setItems(unregisteredReports);
                 break;
         }
         tableView.getColumns().add(idCol);
