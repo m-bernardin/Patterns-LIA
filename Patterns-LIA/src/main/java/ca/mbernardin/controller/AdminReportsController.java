@@ -3,10 +3,12 @@ package ca.mbernardin.controller;
 import java.awt.Button;
 import java.util.Comparator;
 
+import ca.mbernardin.i18n.I18n;
 import ca.mbernardin.model.ReportRow;
 import ca.mbernardin.model.ReportType;
 import ca.mbernardin.service.ConferenceService;
 import ca.mbernardin.service.ReportBuilder;
+import ca.mbernardin.service.SceneManager;
 import ca.mbernardin.service.UserService;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -39,7 +41,9 @@ public class AdminReportsController {
     @FXML
     public void loadReport(){}
     @FXML
-    public void back(){}
+    public void back(){
+        SceneManager.setMain("adminPanel",I18n.translate("adminPanel.title"));
+    }
     private void loadReportSelector(){
         ObservableList<ReportType> items=reportSelector.getItems();
         items.clear();
