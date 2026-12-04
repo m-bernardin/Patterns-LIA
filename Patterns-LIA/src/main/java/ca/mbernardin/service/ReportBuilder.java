@@ -18,6 +18,8 @@ import ca.mbernardin.model.OverviewReportRow;
 import ca.mbernardin.model.ReportRow;
 import ca.mbernardin.model.ReportTypes;
 import ca.mbernardin.model.SubscriberReportRow;
+import ca.mbernardin.model.Subscription;
+import ca.mbernardin.model.SubscriptionReportRow;
 import ca.mbernardin.model.User;
 import ca.mbernardin.model.WaitlistReportRow;
 
@@ -67,6 +69,12 @@ public class ReportBuilder{
                 // TODO code to set column names
                 break;
             case SUBSCRIPTIONS:
+                ObservableList<ReportRow> subscriptionsReports=FXCollections.observableArrayList();
+                Set<Conference> subscriptions=SubscriptionDatabaseAccessObject.getSubscriptions(userId);
+                for(Conference subscription:subscriptions)subscriptionsReports.add(new SubscriptionReportRow(subscription));
+                subscriptionsReports.sort(Comparator.comparingInt(ReportRow::getId));
+                tableView.setItems(subscriptionsReports);
+                // TODO code to set column names
                 break;
             case OCCUPANCY:
                 break;
