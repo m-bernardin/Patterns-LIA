@@ -51,10 +51,17 @@ public class ReportBuilder{
                 ObservableList<ReportRow> subscriberReports=FXCollections.observableArrayList();
                 Set<User> subscribers=SubscriptionDatabaseAccessObject.getConfirmedSubscribers(confId);
                 for(User subscriber:subscribers)subscriberReports.add(new SubscriberReportRow(subscriber));
+                subscriberReports.sort(Comparator.comparingInt(ReportRow::getId));
                 tableView.setItems(subscriberReports);
                 // TODO code to set column names
                 break;
             case WAITLIST:
+                ObservableList<ReportRow> waitlisteeReports=FXCollections.observableArrayList();
+                Set<User> waitlistees=SubscriptionDatabaseAccessObject.getWaitlistedSubscribers(confId);
+                for(User waitlistee:waitlistees)waitlisteeReports.add(new WaitlistReportRow(waitlistee));
+                waitlisteeReports.sort(Comparator.comparingInt(ReportRow::getId));
+                tableView.setItems(waitlisteeReports);
+                // TODO code to set column names
                 break;
             case SUBSCRIPTIONS:
                 break;
