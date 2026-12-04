@@ -14,11 +14,11 @@ import java.util.Set;
 import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
 import ca.mbernardin.dao.SubscriptionDatabaseAccessObject;
 import ca.mbernardin.model.Conference;
+import ca.mbernardin.model.OccupancyReportRow;
 import ca.mbernardin.model.OverviewReportRow;
 import ca.mbernardin.model.ReportRow;
 import ca.mbernardin.model.ReportTypes;
 import ca.mbernardin.model.SubscriberReportRow;
-import ca.mbernardin.model.Subscription;
 import ca.mbernardin.model.SubscriptionReportRow;
 import ca.mbernardin.model.User;
 import ca.mbernardin.model.WaitlistReportRow;
@@ -77,6 +77,14 @@ public class ReportBuilder{
                 // TODO code to set column names
                 break;
             case OCCUPANCY:
+                ObservableList<ReportRow> occupancyReports=FXCollections.observableArrayList();
+                Set<Conference> confs=ConferenceDatabaseAccessObject.getAll();
+                for(Conference conf:confs)occupancyReports.add(new OccupancyReportRow(conf));
+                occupancyReports.sort(Comparator.comparingInt(ReportRow::getId));
+                tableView.setItems(occupancyReports);
+                // remove the last column
+                tableView.getColumns().remove(tableView.getColumns().size()-1);
+                // TODO code to set column names
                 break;
             case UNREGISTERED:
                 break;
