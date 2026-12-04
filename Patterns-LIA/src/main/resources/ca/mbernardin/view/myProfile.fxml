@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="557.0" prefWidth="398.0" style="-fx-background-color: #e5e5e5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.MyProfileController">
+<AnchorPane prefHeight="557.0" prefWidth="398.0" style="-fx-background-color: #e5e5e5;" stylesheets="../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.MyProfileController">
    <children>
       <Label layoutX="32.0" layoutY="26.0" prefHeight="45.0" prefWidth="352.0" text="My Profile">
          <font>
