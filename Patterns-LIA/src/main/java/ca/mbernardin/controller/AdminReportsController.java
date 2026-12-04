@@ -21,10 +21,6 @@ public class AdminReportsController {
     @FXML private Button loadBttn;
     @FXML private Label tableTitleLbl;
     @FXML private TableView<ReportRow> reportsTable;
-    @FXML private TableColumn<ReportRow,Integer> idCol;
-    @FXML private TableColumn<ReportRow,Integer> capacityCol;
-    @FXML private TableColumn<ReportRow,Integer> confirmedCol;
-    @FXML private TableColumn<ReportRow,Integer> availableCol;
     @FXML private Button backBttn;
     @FXML
     public void initialize(){

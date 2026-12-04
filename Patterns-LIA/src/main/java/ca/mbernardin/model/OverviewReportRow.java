@@ -4,10 +4,10 @@ import ca.mbernardin.dao.SubscriptionDatabaseAccessObject;
 
 /**
  * OverviewReportRow
- * Models a conference row displayed in the AdminReports page.
+ * Models a overview report row displayed in the AdminReports page.
  * @author Mathieu Bernardin
  */
-public class OverviewReportRow{
+public class OverviewReportRow implements ReportRow{
     /**
      * Holds the conference this row models.
      */
@@ -20,20 +20,27 @@ public class OverviewReportRow{
      * Gets the ID of the modeled conference.
      * @return {@link #conf}'s ID. 
      */
+    @Override
     public int getId(){return conf.getConferenceId();}
     /**
      * Gets the capacity of the modeled conference.
      * @return {@link #conf}'s capacity.
      */
-    public int getCapacity(){return conf.getCapacity();}
+    private int getCapacity(){return conf.getCapacity();}
     /**
      * Gets the number of confirmed (non-waitlisted) participants for the modeled conference.
      * @return {@link #conf}'s number of confirmed subscribers.
      */
-    public int getConfirmed(){return SubscriptionDatabaseAccessObject.getConfirmedSubscribers(this.getId()).size();}
+    private int getConfirmed(){return SubscriptionDatabaseAccessObject.getConfirmedSubscribers(this.getId()).size();}
     /**
      * Gets the number of available seats for the modeled conference.
      * @return {@link #conf}'s remaining capacity.
      */
-    public int getAvailable(){return this.getCapacity()-this.getConfirmed();}
+    private int getAvailable(){return this.getCapacity()-this.getConfirmed();}
+    @Override
+    public String getParam1(){return getCapacity()+"";}
+    @Override
+    public String getParam2(){return getConfirmed()+"";}
+    @Override
+    public String getParam3(){return getAvailable()+"";}
 }

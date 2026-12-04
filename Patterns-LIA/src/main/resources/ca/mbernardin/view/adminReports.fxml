@@ -33,12 +33,7 @@
     <!--wrapper for the table and its title-->
     <HBox fx:id="tableBox"><children>
       <Label fx:id="tableTitleLbl"/>
-      <TableView fx:id="reportsTable"><columns>
-        <TableColumn fx:id="idCol"/>
-        <TableColumn fx:id="capacityCol"/>
-        <TableColumn fx:id="confirmedCol"/>
-        <TableColumn fx:id="availableCol"/>
-      </columns></TableView>
+      <TableView fx:id="reportsTable"></TableView>
     </children></HBox>
     <!--navigates back to the admin panel-->
     <Button fx:id="backBttn" onAction="#back"/>

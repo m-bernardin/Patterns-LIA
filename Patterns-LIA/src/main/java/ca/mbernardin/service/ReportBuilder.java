@@ -1,47 +1,49 @@
 package ca.mbernardin.service;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 
-import ca.mbernardin.model.Report;
-import ca.mbernardin.model.User;
 import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
-import ca.mbernardin.model.OverviewReportRow;
 import ca.mbernardin.model.Conference;
+import ca.mbernardin.model.OverviewReportRow;
+import ca.mbernardin.model.ReportRow;
+import ca.mbernardin.model.ReportTypes;
 
 /**
  * ReportBuilder
  */
 public class ReportBuilder{
-    private ReportType type;
     private int confId;
     private int userId;
-    public enum ReportType{
-        OVERVIEW,
-        SUBSCRIBERS,
-        WAITLIST,
-        SUBSCRIPTIONS,
-        OCCUPANCY,
-        UNREGISTERED
-    }
-    public void setType(ReportType type){
-        this.type=type;
-    }
     public void setConfId(int confId){this.confId=confId;}
     public void setUserId(int userId){this.userId=userId;}
-    public Report buildReport(){
+    public TableView<ReportRow> buildReport(ReportTypes type){
+        TableView<ReportRow> tableView=new TableView<>();
+        TableColumn<ReportRow,String> idCol=new TableColumn<>();
+        TableColumn<ReportRow,String> param1Col=new TableColumn<>();
+        TableColumn<ReportRow,String> param2Col=new TableColumn<>();
+        TableColumn<ReportRow,String> param3Col=new TableColumn<>();
+        idCol.setCellValueFactory(new PropertyValueFactory<>("id"));
+        param1Col.setCellValueFactory(new PropertyValueFactory<>("param1"));
+        param2Col.setCellValueFactory(new PropertyValueFactory<>("param2"));
+        param3Col.setCellValueFactory(new PropertyValueFactory<>("param3"));
         switch(type){
             case OVERVIEW:
-                List<OverviewReportRow> reports=new ArrayList<>();
+                ObservableList<ReportRow> reports=FXCollections.observableArrayList();
                 Set<Conference> conferences=ConferenceDatabaseAccessObject.getAll();
                 for(Conference conf:conferences)reports.add(new OverviewReportRow(conf));
-                reports.sort(Comparator.comparingInt(OverviewReportRow::getId));
-                // TODO code to return??
+                reports.sort(Comparator.comparingInt(ReportRow::getId));
+                tableView.setItems(reports);
                 break;
             case SUBSCRIBERS:
-                 
                 break;
             case WAITLIST:
                 break;
@@ -52,6 +54,10 @@ public class ReportBuilder{
             case UNREGISTERED:
                 break;
         }
-        return null;
+        tableView.getColumns().add(idCol);
+        tableView.getColumns().add(param1Col);
+        tableView.getColumns().add(param2Col);
+        tableView.getColumns().add(param3Col);
+        return tableView;
     }
 }
