@@ -6,12 +6,12 @@ import java.util.Comparator;
 import ca.mbernardin.model.ReportRow;
 import ca.mbernardin.model.ReportType;
 import ca.mbernardin.service.ConferenceService;
+import ca.mbernardin.service.ReportBuilder;
 import ca.mbernardin.service.UserService;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.HBox;
 
@@ -25,11 +25,12 @@ public class AdminReportsController {
     @FXML private ChoiceBox<ReportType> reportSelector;
     @FXML private HBox typeSelectorBox;
     @FXML private Label typeSelectLbl;
-    @FXML private ChoiceBox<String> typeSelector;
+    @FXML private ChoiceBox<Integer> typeSelector;
     @FXML private Button loadBttn;
     @FXML private Label tableTitleLbl;
     @FXML private TableView<ReportRow> reportsTable;
     @FXML private Button backBttn;
+    private ReportBuilder reportBuilder=new ReportBuilder();
     @FXML
     public void initialize(){
         loadReportSelector();
@@ -51,7 +52,7 @@ public class AdminReportsController {
     }
     @FXML
     public void updateTypeSelector(){
-        ObservableList<String> items=typeSelector.getItems();
+        ObservableList<Integer> items=typeSelector.getItems();
         items.clear();
         switch(reportSelector.getSelectionModel().getSelectedItem()){
             case OVERVIEW: case OCCUPANCY: case UNREGISTERED:
@@ -59,13 +60,30 @@ public class AdminReportsController {
                 break;
             case SUBSCRIBERS: case WAITLIST:
                 typeSelector.setDisable(false);
-                ConferenceService.getIds().forEach(t->items.add(t.toString()));
+                ConferenceService.getIds().forEach(t->items.add(t));
                 break;
             case SUBSCRIPTIONS:
                 typeSelector.setDisable(false);
-                UserService.getIds().forEach(t->items.add(t.toString()));
+                UserService.getIds().forEach(t->items.add(t));
                 break;
         }
         items.sort(Comparator.naturalOrder());
+    }
+    private void setTable(ReportType type){
+        switch(type){
+            case OVERVIEW: case OCCUPANCY: case UNREGISTERED:
+                reportBuilder.setConfId(-1);
+                reportBuilder.setUserId(-1);
+                break;
+            case SUBSCRIBERS: case WAITLIST:
+                reportBuilder.setConfId(typeSelector.getSelectionModel().getSelectedItem());
+                reportBuilder.setUserId(-1);
+                break;
+            case SUBSCRIPTIONS:
+                reportBuilder.setConfId(-1);
+                reportBuilder.setUserId(typeSelector.getSelectionModel().getSelectedItem());
+                break; 
+        }
+        reportsTable=reportBuilder.buildReport(type);
     }
 }
