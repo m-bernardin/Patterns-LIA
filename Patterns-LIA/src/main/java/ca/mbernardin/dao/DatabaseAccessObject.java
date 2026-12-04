@@ -31,15 +31,24 @@ public class DatabaseAccessObject {
      * Initliazes the database from <i>src/main/resources/ca/mbernardin/sql/schema.sql</i> and <i>src/main/resources/ca/mbernardin/sql/seed.sql</i>.
      */
     public static boolean intializeDatabase(){
+        File database=new File(fileLocation);
+        boolean fresh=!database.exists();
+        if(!fresh)return true;
+        try{
+            database.getParentFile().mkdirs();
+            database.createNewFile();
+        }
+        catch(IOException e0){
+            LoggingService.logIO(e0);
+            return false;
+        }
         try(Connection connection=DriverManager.getConnection(target);
             Statement executer=connection.createStatement();){
-                File database=new File(fileLocation);
-                if(!database.exists())database.createNewFile();
-                List<String> definitionCommands=readFile(new File("src/main/resources/ca/mbernardin/sql/schema.sql"));
-                List<String> seedingCommands=readFile(new File("src/main/resources/ca/mbernardin/sql/seed.sql"));
-                for(int i=0;i<definitionCommands.size();++i)executer.executeUpdate(definitionCommands.get(i));
-                for(int i=0;i<seedingCommands.size();++i)executer.executeUpdate(seedingCommands.get(i));
-                return true;
+            List<String> definitionCommands=readFile(new File("src/main/resources/ca/mbernardin/sql/schema.sql"));
+            List<String> seedingCommands=readFile(new File("src/main/resources/ca/mbernardin/sql/seed.sql"));
+            for(int i=0;i<definitionCommands.size();++i)executer.executeUpdate(definitionCommands.get(i));
+            for(int i=0;i<seedingCommands.size();++i)executer.executeUpdate(seedingCommands.get(i));
+            return true;
         }
         catch(IOException e1){
             LoggingService.logIO(e1);
