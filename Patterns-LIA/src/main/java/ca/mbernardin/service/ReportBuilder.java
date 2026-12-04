@@ -6,9 +6,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.List;
+import java.util.PriorityQueue;
+import java.util.Queue;
 import java.util.Set;
 
 import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
@@ -19,6 +19,7 @@ import ca.mbernardin.model.ReportRow;
 import ca.mbernardin.model.ReportTypes;
 import ca.mbernardin.model.SubscriberReportRow;
 import ca.mbernardin.model.User;
+import ca.mbernardin.model.WaitlistReportRow;
 
 /**
  * ReportBuilder
@@ -58,9 +59,10 @@ public class ReportBuilder{
             case WAITLIST:
                 ObservableList<ReportRow> waitlisteeReports=FXCollections.observableArrayList();
                 Set<User> waitlistees=SubscriptionDatabaseAccessObject.getWaitlistedSubscribers(confId);
-                for(User waitlistee:waitlistees)waitlisteeReports.add(new WaitlistReportRow(waitlistee));
-                // TODO sort by queue order
-                waitlisteeReports.sort(Comparator.comparingInt(ReportRow::getId));
+                // TODO check this sorts properly
+                Queue<WaitlistReportRow> waitlistQueue=new PriorityQueue<>((arg0, arg1) -> arg0.getRegistrationUnixTime()>=arg1.getRegistrationUnixTime()?1:0);
+                waitlistees.forEach(t->waitlistQueue.offer(new WaitlistReportRow(t,confId)));
+                while(waitlistQueue.peek()!=null)waitlisteeReports.add(waitlistQueue.poll());
                 tableView.setItems(waitlisteeReports);
                 // TODO code to set column names
                 break;
