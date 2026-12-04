@@ -59,6 +59,7 @@ public class ReportBuilder{
                 ObservableList<ReportRow> waitlisteeReports=FXCollections.observableArrayList();
                 Set<User> waitlistees=SubscriptionDatabaseAccessObject.getWaitlistedSubscribers(confId);
                 for(User waitlistee:waitlistees)waitlisteeReports.add(new WaitlistReportRow(waitlistee));
+                // TODO sort by queue order
                 waitlisteeReports.sort(Comparator.comparingInt(ReportRow::getId));
                 tableView.setItems(waitlisteeReports);
                 // TODO code to set column names

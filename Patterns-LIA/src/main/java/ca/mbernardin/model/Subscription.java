@@ -33,5 +33,7 @@ public class Subscription {
 	public int getSubscription_id() {
 		return subscription_id;
 	}
-	 
+	public Date getWaitinglistPosition(){
+		return waitinglist_position;
+	}
 }
