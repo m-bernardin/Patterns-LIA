@@ -195,7 +195,7 @@ We used JUnit and Maven to test our project. Each member wrote tests for their a
 
 LoginServiceTest, ConferenceServiceTest and ParticipantServiceTest.
 
-<img width="252" height="122" alt="Screenshot 2026-11-05 at 7 12 14 PM" src="https://github.com/user-attachments/assets/2df0ed20-b835-4223-864e-ca8b8abd51db" />
+ <img width="580" height="240" alt="manal-test" src="https://github.com/user-attachments/assets/d97f35cd-fbd3-421e-b039-24f735ae5e08" />
 
 All 18 service tests passed in this individual test run. This screenshot does not represent the full integrated test suite. Subscription DAO tests are also part of Manal's assigned database testing work.
 
