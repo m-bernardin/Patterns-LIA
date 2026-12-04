@@ -40,11 +40,14 @@ public class AdminReportsController {
             SceneManager.showError(I18n.translate("alerts.accessDeniedMessage"),I18n.translate("alerts.accessDeniedTitle"));
             back();
         }
+        populateText();
         loadReportSelector();
         setTable(ReportType.OVERVIEW);
     }
     @FXML
-    public void loadReport(){}
+    public void loadReport(){
+        setTable(reportSelector.getSelectionModel().getSelectedItem());
+    }
     @FXML
     public void back(){
         SceneManager.setMain("adminPanel",I18n.translate("adminPanel.title"));
