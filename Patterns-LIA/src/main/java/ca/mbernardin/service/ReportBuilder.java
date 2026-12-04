@@ -12,10 +12,12 @@ import java.util.List;
 import java.util.Set;
 
 import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
+import ca.mbernardin.dao.SubscriptionDatabaseAccessObject;
 import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.OverviewReportRow;
 import ca.mbernardin.model.ReportRow;
 import ca.mbernardin.model.ReportTypes;
+import ca.mbernardin.model.User;
 
 /**
  * ReportBuilder
@@ -37,13 +39,17 @@ public class ReportBuilder{
         param3Col.setCellValueFactory(new PropertyValueFactory<>("param3"));
         switch(type){
             case OVERVIEW:
-                ObservableList<ReportRow> reports=FXCollections.observableArrayList();
+                ObservableList<ReportRow> overviewReports=FXCollections.observableArrayList();
                 Set<Conference> conferences=ConferenceDatabaseAccessObject.getAll();
-                for(Conference conf:conferences)reports.add(new OverviewReportRow(conf));
-                reports.sort(Comparator.comparingInt(ReportRow::getId));
-                tableView.setItems(reports);
+                for(Conference conf:conferences)overviewReports.add(new OverviewReportRow(conf));
+                overviewReports.sort(Comparator.comparingInt(ReportRow::getId));
+                tableView.setItems(overviewReports);
                 break;
             case SUBSCRIBERS:
+                ObservableList<ReportRow> subscriberReports=FXCollections.observableArrayList();
+                Set<User> subscribers=SubscriptionDatabaseAccessObject.getConfirmedSubscribers(confId);
+                for(User subscriber:subscribers)subscribers.add(new SubscriberReport(subscriber));
+                tableView.setItems(subscriberReports);
                 break;
             case WAITLIST:
                 break;
