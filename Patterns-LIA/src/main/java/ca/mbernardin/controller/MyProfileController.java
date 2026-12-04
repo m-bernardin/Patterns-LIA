@@ -24,11 +24,12 @@ public class MyProfileController {
     private TextField age_tf;
 
     private User currentUser;
+    private Session session = Session.getInstance();
 
     @FXML
     public void initialize() {
 
-        User u = UserDatabaseAccessObject.getById(Session.getCurrentUserId());
+        User u = UserDatabaseAccessObject.getById(session.getCurrentUserId());
         if(u==null) {
             return;
         }

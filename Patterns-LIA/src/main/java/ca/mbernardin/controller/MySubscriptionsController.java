@@ -6,7 +6,7 @@ import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.Session;
 import ca.mbernardin.model.Subscription;
 import ca.mbernardin.model.SubscriptionRow;
-
+import ca.mbernardin.service.SceneManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -41,6 +41,7 @@ public class MySubscriptionsController {
     private TableColumn<SubscriptionRow, String> statusCol;
 
     private final ObservableList<SubscriptionRow> subscriptions = FXCollections.observableArrayList();
+    private Session session = Session.getInstance();
 
     @FXML
     void initialize() {
@@ -59,7 +60,7 @@ public class MySubscriptionsController {
     }
     @FXML
     public void backButton(ActionEvent actionEvent) throws IOException {
-        ChangeScenes(actionEvent, "TO_BE_DECIDED", "TO_BE_DECIDED");
+        SceneManager.loadScene("ca/mbernardin/view/participatePanel.fxml");
     }
     @FXML
     public void refreshButton() {
@@ -69,7 +70,7 @@ public class MySubscriptionsController {
     public void cancelSubscriptionButton() {
         SubscriptionRow selected = subsTable.getSelectionModel().getSelectedItem();
         if(selected == null) return;
-        int userId = Session.getCurrentUserId();
+        int userId = session.getCurrentUserId();
         if(userId < 0) return;
 
         SubscriptionDatabaseAccessObject.removeFromWaitingList(userId, selected.getConferenceId());
@@ -78,7 +79,7 @@ public class MySubscriptionsController {
 
     private ObservableList<SubscriptionRow> loadRows() {
         ObservableList<SubscriptionRow> rows = FXCollections.observableArrayList();
-        int userId = Session.getCurrentUserId();
+        int userId = session.getCurrentUserId();
         if(userId < 0) return rows;
 
         Set<Subscription> all = SubscriptionDatabaseAccessObject.getAll();
