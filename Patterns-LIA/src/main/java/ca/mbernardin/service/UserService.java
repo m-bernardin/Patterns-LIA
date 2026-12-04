@@ -2,15 +2,12 @@ package ca.mbernardin.service;
 
 import ca.mbernardin.dao.UserDatabaseAccessObject;
 import ca.mbernardin.model.Session;
+import ca.mbernardin.service.exceptions.InvalidFormatException;
 
 public class UserService {
-    //private UserDatabaseAccessObject userdao = new UserDatabaseAccessObject();
-
-    static public void serviceCreate(String fullname, String email, String age, String password) {
-        if(isValidName(fullname) && isValidEmail(email) && isRightAge(numerizeAge(age))) {
-            UserDatabaseAccessObject.create(fullname, email, numerizeAge(age), password);
-            System.out.println("User created");
-        }
+    public static boolean serviceCreateAccount(String name,String email,String age,String psswd) throws InvalidFormatException{
+        if(AccountValidator.validateNewAccount(name, email, age, psswd))return UserDatabaseAccessObject.create(name, email, numerizeAge(age), HashingService.hash(psswd));
+        return false;
     }
     public static void serviceModifyName(String fullname) {
         if(isValidName(fullname)) {
@@ -24,24 +21,19 @@ public class UserService {
 
     }
     public static void serviceModifyAge(String age) {
-        if(isRightAge(numerizeAge(age))) {
+        if(isRightAge(age)){
             UserDatabaseAccessObject.updateAge(Session.getCurrentUserId(), numerizeAge(age));
         }
     }
-
-    public static boolean isValidName(String name) {
-        if(name==null) return false;
-        return name.matches("[a-zA-Z ]+");
-    }
-    public static boolean isValidEmail(String email) {
-        if(email==null) return false;
-        return email.matches("^[a-zA-Z\\d._-]+@[a-zA-Z\\d._-]+\\.[a-zA-Z]{2,}$");
-    }
-    public static boolean isRightAge(int age) {
-        return age>0;
-    }
-    public static int numerizeAge(String age) {
-        if(age==null || !age.matches("[\\d]*")) return 0;
-        return Integer.parseInt(age);
+    public static boolean isValidName(String name){return AccountValidator.validateName(name);}
+    public static boolean isValidEmail(String email){return AccountValidator.validateEmail(email);}
+    public static boolean isRightAge(String age){return AccountValidator.validateAge(age);}
+    private static int numerizeAge(String age){
+        try{
+            return Integer.parseInt(age);
+        }
+        catch(NumberFormatException e){
+            return -1;
+        }
     }
 }

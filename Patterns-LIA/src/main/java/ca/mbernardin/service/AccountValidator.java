@@ -37,7 +37,7 @@ public class AccountValidator {
      * @return true if all parameters are valid.
      * @throws InvalidFormatException - if not all parameters are valid.
      */
-    public static boolean validateNewAccount(String name,String email,String age,String psswd)throws InvalidFormatException{
+    protected static boolean validateNewAccount(String name,String email,String age,String psswd)throws InvalidFormatException{
         InvalidFormatException exception=new InvalidFormatException();
         name.trim();
         email.trim();
@@ -45,9 +45,9 @@ public class AccountValidator {
         psswd.trim();
         // required to satisfy the space at the end of NAME_PATTERN's core pattern group
         name+=" ";
-        if(!name.matches(NAME_PATTERN))exception.invalidateName();
-        if(!email.matches(EMAIL_PATTERN))exception.invalidateEmail();
-        if(!psswd.matches(PSSWD_PATTERN))exception.invalidatePsswd();
+        if(!validateName(name))exception.invalidateName();
+        if(!validateEmail(email))exception.invalidateEmail();
+        if(!validatePsswd(psswd))exception.invalidatePsswd();
         if(!validateAge(age))exception.invalidateAge();
         if(!exception.isEmpty())throw exception;
         return true;
@@ -58,7 +58,7 @@ public class AccountValidator {
      * @param age - the age to be validated.
      * @return true if age is a positive, non-zero integer; false otherwise.
      */
-    private static boolean validateAge(String age){
+    protected static boolean validateAge(String age){
         try{
             int ageVal=Integer.parseInt(age);
             return ageVal>0;
@@ -67,4 +67,7 @@ public class AccountValidator {
             return false;
         }
     }
+    protected static boolean validateName(String name){return name.matches(NAME_PATTERN);}
+    protected static boolean validateEmail(String email){return email.matches(EMAIL_PATTERN);}
+    protected static boolean validatePsswd(String psswd){return psswd.matches(PSSWD_PATTERN);}
 }

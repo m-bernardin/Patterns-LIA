@@ -9,7 +9,7 @@
 <?import javafx.scene.text.Font?>
 
 
-<AnchorPane prefHeight="522.0" prefWidth="794.0" style="-fx-background-color: #e5e5e5;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.MySubscriptionsController">
+<AnchorPane prefHeight="522.0" prefWidth="794.0" style="-fx-background-color: #e5e5e5;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.MySubscriptionsController" stylesheets="../css/styles.css">
    <children>
       <Label layoutX="38.0" layoutY="35.0" prefHeight="45.0" prefWidth="352.0" text="My Subscriptions">
          <font>
