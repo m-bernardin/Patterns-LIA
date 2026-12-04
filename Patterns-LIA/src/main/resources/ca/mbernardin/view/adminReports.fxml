@@ -19,7 +19,7 @@
         <!--select what report-->
         <HBox fx:id="reportSelectorBox"><children>
           <Label fx:id="reportSelectLbl"/>
-          <ChoiceBox fx:id="reportSelector"/>
+          <ChoiceBox fx:id="reportSelector" onAction="#updateTypeSelector"/>
         </children></HBox>
         <!--select conference||participant-->
         <HBox fx:id="typeSelectorBox"><children>

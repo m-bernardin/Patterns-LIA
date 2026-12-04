@@ -1,21 +1,29 @@
 package ca.mbernardin.controller;
 
 import java.awt.Button;
+import java.util.Comparator;
 
 import ca.mbernardin.model.ReportRow;
+import ca.mbernardin.model.ReportType;
+import ca.mbernardin.service.ConferenceService;
+import ca.mbernardin.service.UserService;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.layout.HBox;
 
 /**
  * AdminReportsController
  */
 public class AdminReportsController {
     @FXML private Label titleLbl;
+    @FXML private HBox reportSelectorBox;
     @FXML private Label reportSelectLbl;
-    @FXML private ChoiceBox<String> reportSelector;
+    @FXML private ChoiceBox<ReportType> reportSelector;
+    @FXML private HBox typeSelectorBox;
     @FXML private Label typeSelectLbl;
     @FXML private ChoiceBox<String> typeSelector;
     @FXML private Button loadBttn;
@@ -25,12 +33,39 @@ public class AdminReportsController {
     @FXML
     public void initialize(){
         loadReportSelector();
-        loadTypeSelector();
-        setupTable();
-        loadTable();
+        setTable(ReportType.OVERVIEW);
     }
     @FXML
     public void loadReport(){}
     @FXML
     public void back(){}
+    private void loadReportSelector(){
+        ObservableList<ReportType> items=reportSelector.getItems();
+        items.clear();
+        items.add(ReportType.OVERVIEW);
+        items.add(ReportType.SUBSCRIBERS);
+        items.add(ReportType.WAITLIST);
+        items.add(ReportType.SUBSCRIPTIONS);
+        items.add(ReportType.OCCUPANCY);
+        items.add(ReportType.UNREGISTERED);
+    }
+    @FXML
+    public void updateTypeSelector(){
+        ObservableList<String> items=typeSelector.getItems();
+        items.clear();
+        switch(reportSelector.getSelectionModel().getSelectedItem()){
+            case OVERVIEW: case OCCUPANCY: case UNREGISTERED:
+                typeSelector.setDisable(true);
+                break;
+            case SUBSCRIBERS: case WAITLIST:
+                typeSelector.setDisable(false);
+                ConferenceService.getIds().forEach(t->items.add(t.toString()));
+                break;
+            case SUBSCRIPTIONS:
+                typeSelector.setDisable(false);
+                UserService.getIds().forEach(t->items.add(t.toString()));
+                break;
+        }
+        items.sort(Comparator.naturalOrder());
+    }
 }
