@@ -17,6 +17,7 @@ import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.OverviewReportRow;
 import ca.mbernardin.model.ReportRow;
 import ca.mbernardin.model.ReportTypes;
+import ca.mbernardin.model.SubscriberReportRow;
 import ca.mbernardin.model.User;
 
 /**
@@ -44,12 +45,14 @@ public class ReportBuilder{
                 for(Conference conf:conferences)overviewReports.add(new OverviewReportRow(conf));
                 overviewReports.sort(Comparator.comparingInt(ReportRow::getId));
                 tableView.setItems(overviewReports);
+                // TODO code to set column names
                 break;
             case SUBSCRIBERS:
                 ObservableList<ReportRow> subscriberReports=FXCollections.observableArrayList();
                 Set<User> subscribers=SubscriptionDatabaseAccessObject.getConfirmedSubscribers(confId);
-                for(User subscriber:subscribers)subscribers.add(new SubscriberReport(subscriber));
+                for(User subscriber:subscribers)subscriberReports.add(new SubscriberReportRow(subscriber));
                 tableView.setItems(subscriberReports);
+                // TODO code to set column names
                 break;
             case WAITLIST:
                 break;
