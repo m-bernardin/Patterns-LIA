@@ -8,9 +8,10 @@
 
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="AdminPanelController"
-            prefHeight="400.0" prefWidth="600.0">
-  <Vbox fx:id="wrapper"><children>
+            fx:controller="ca.mbernardin.controller.AdminPanelController"
+            prefHeight="400.0" prefWidth="600.0"
+            stylesheets="../css/styles.css">
+  <VBox fx:id="wrapper"><children>
     <!--ribbon-->
     <HBox fx:id="ribbonBox"><children>
       <Button fx:id="langSwitchBttn" text="EN/FR" onAction="#switchLang"/>
@@ -19,7 +20,7 @@
     <!--titles-->
     <Label fx:id="titleLbl"/>
     <Label fx:id="subtitleLbl"/>
-    <Label fx:id="tableTitleLbl"/>
+    <Label fx:id="tableTitle"/>
     <!--conferences table-->
     <TableView fx:id="confTable"><columns>
       <TableColumn fx:id="idCol"/>
@@ -34,8 +35,8 @@
       <Button fx:id="createConfBttn" onAction="#createConf"/>
       <Button fx:id="editConfBttn" onAction="#editConf"/>
       <Button fx:id="deleteConfBttn" onAction="#deleteConf"/>
-      <Button fx:id="refreshBttn" onAction="#refreshConfs"/>
+      <Button fx:id="refreshConfBttn" onAction="#refreshConfs"/>
       <Button fx:id="openReportsBttn" onAction="#openReports"/>
     </children></HBox>
-  </children></Vbox>
+  </children></VBox>
 </AnchorPane>

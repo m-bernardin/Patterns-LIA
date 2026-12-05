@@ -8,37 +8,37 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="573.0" prefWidth="776.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <Label layoutX="14.0" layoutY="26.0" prefHeight="29.0" prefWidth="254.0" text="Participant Panel">
-         <font>
-            <Font name="Georgia Bold" size="24.0" />
-         </font></Label>
-      <Label layoutX="19.0" layoutY="84.0" style="-fx-font-family: Georgia;" text="Welcome, Participant" />
-      <Label layoutX="14.0" layoutY="123.0" style="-fx-font-family: Georgia;" text="Avalible Conferences">
-         <font>
-            <Font size="15.0" />
-         </font></Label>
-      <Button fx:id="LogoutButton" layoutX="581.0" layoutY="12.0" mnemonicParsing="false" onAction="#Logout" prefHeight="26.0" prefWidth="67.0" style="-fx-background-radius: 90; -fx-background-color: black; -fx-font-family: Georgia;" text="Logout" textFill="WHITE" />
-      <Button fx:id="detailButton" layoutX="17.0" layoutY="538.0" mnemonicParsing="false" onAction="#ViewDetail" style="-fx-background-color: black; -fx-background-radius: 90;" text="View Detail" textFill="#fffefe" />
-      <Button fx:id="registerButton" layoutX="107.0" layoutY="538.0" mnemonicParsing="false" onAction="#Register" style="-fx-background-color: black; -fx-background-radius: 90;" text="Register" textFill="WHITE" />
-      <Button fx:id="waitlistButton" layoutX="181.0" layoutY="538.0" mnemonicParsing="false" onAction="#JoinWaitingList" style="-fx-background-color: black; -fx-background-radius: 90;" text="Join Waiting List" textFill="WHITE" />
-      <Button fx:id="subButton" layoutX="301.0" layoutY="538.0" mnemonicParsing="false" onAction="#MySubscription" style="-fx-background-color: black; -fx-background-radius: 90;" text="My Subscription " textFill="WHITE" />
-      <Button fx:id="profilrButton" layoutX="425.0" layoutY="538.0" mnemonicParsing="false" onAction="#MyProfile" style="-fx-background-color: black; -fx-background-radius: 90;" text="My Profile" textFill="WHITE" />
-      <Button fx:id="refreshButton" layoutX="512.0" layoutY="538.0" mnemonicParsing="false" onAction="#Refresh" style="-fx-background-color: black; -fx-background-radius: 90;" text="Refresh" textFill="WHITE" />
-      <TableView fx:id="partTableView" layoutX="19.0" layoutY="156.0" prefHeight="365.0" prefWidth="739.0">
-        <columns>
-          <TableColumn fx:id="id" prefWidth="43.63740921020508" style="-fx-font-family: Georgia;" text="ID" />
-          <TableColumn fx:id="tiltle" prefWidth="51.351806640625" style="-fx-font-family: Georgia;" text="Title" />
-            <TableColumn fx:id="location" prefWidth="82.71438598632812" style="-fx-font-family: Georgia;" text="Location" />
-            <TableColumn fx:id="startDateTime" prefWidth="126.93952941894531" style="-fx-font-family: Georgia;" text="Start Date &amp;Time" />
-            <TableColumn fx:id="endDateTime" prefWidth="126.84597778320312" style="-fx-font-family: Georgia; -fx-background-radius: 90;" text="Start Date &amp;Time" />
-            <TableColumn fx:id="capacity" prefWidth="68.15390014648438" style="-fx-font-family: Georgia;" text="Capacity" />
-            <TableColumn fx:id="registered" prefWidth="93.3460693359375" style="-fx-font-family: Georgia;" text="Registered" />
-            <TableColumn fx:id="avalible" prefWidth="79.28558349609375" style="-fx-font-family: Georgia; radius: 90;" text="Available" />
-            <TableColumn fx:id="status" prefWidth="64.21441650390625" style="-fx-font-family: Georgia;" text="Status" />
-        </columns>
-      </TableView>
-      <ChoiceBox fx:id="LangChoiceBox" layoutX="660.0" layoutY="12.0" prefHeight="26.0" prefWidth="98.0" style="-fx-background-radius: 90; -fx-background-color: black;" />
-   </children>
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="573.0" prefWidth="776.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.ParticipantController" stylesheets="../css/styles.css">
+    <children>
+        <Label layoutX="14.0" layoutY="26.0" prefHeight="29.0" prefWidth="254.0" text="Participant Panel">
+            <font>
+                <Font name="Georgia Bold" size="24.0" />
+            </font></Label>
+        <Label layoutX="19.0" layoutY="84.0" style="-fx-font-family: Georgia;" text="Welcome, Participant" />
+        <Label layoutX="14.0" layoutY="123.0" style="-fx-font-family: Georgia;" text="Avalible Conferences">
+            <font>
+                <Font size="15.0" />
+            </font></Label>
+        <Button fx:id="LogoutButton" layoutX="581.0" layoutY="12.0" mnemonicParsing="false" onAction="#Logout" prefHeight="26.0" prefWidth="67.0" style="-fx-background-radius: 90; -fx-background-color: black; -fx-font-family: Georgia;" text="Logout" textFill="WHITE" />
+        <Button fx:id="detailButton" layoutX="17.0" layoutY="538.0" mnemonicParsing="false" onAction="#ViewDetail" style="-fx-background-color: black; -fx-background-radius: 90;" text="View Detail" textFill="#fffefe" />
+        <Button fx:id="registerButton" layoutX="107.0" layoutY="538.0" mnemonicParsing="false" onAction="#Register" style="-fx-background-color: black; -fx-background-radius: 90;" text="Register" textFill="WHITE" />
+        <Button fx:id="waitlistButton" layoutX="181.0" layoutY="538.0" mnemonicParsing="false" onAction="#JoinWaitingList" style="-fx-background-color: black; -fx-background-radius: 90;" text="Join Waiting List" textFill="WHITE" />
+        <Button fx:id="subButton" layoutX="301.0" layoutY="538.0" mnemonicParsing="false" onAction="#MySubscription" style="-fx-background-color: black; -fx-background-radius: 90;" text="My Subscription " textFill="WHITE" />
+        <Button fx:id="profilrButton" layoutX="425.0" layoutY="538.0" mnemonicParsing="false" onAction="#MyProfile" style="-fx-background-color: black; -fx-background-radius: 90;" text="My Profile" textFill="WHITE" />
+        <Button fx:id="refreshButton" layoutX="512.0" layoutY="538.0" mnemonicParsing="false" onAction="#Refresh" style="-fx-background-color: black; -fx-background-radius: 90;" text="Refresh" textFill="WHITE" />
+        <TableView fx:id="partTableView" layoutX="19.0" layoutY="156.0" prefHeight="365.0" prefWidth="739.0">
+            <columns>
+                <TableColumn fx:id="id" prefWidth="43.63740921020508" style="-fx-font-family: Georgia;" text="ID" />
+                <TableColumn fx:id="tiltle" prefWidth="51.351806640625" style="-fx-font-family: Georgia;" text="Title" />
+                <TableColumn fx:id="location" prefWidth="82.71438598632812" style="-fx-font-family: Georgia;" text="Location" />
+                <TableColumn fx:id="startDateTime" prefWidth="126.93952941894531" style="-fx-font-family: Georgia;" text="Start Date &amp;Time" />
+                <TableColumn fx:id="endDateTime" prefWidth="126.84597778320312" style="-fx-font-family: Georgia; -fx-background-radius: 90;" text="Start Date &amp;Time" />
+                <TableColumn fx:id="capacity" prefWidth="68.15390014648438" style="-fx-font-family: Georgia;" text="Capacity" />
+                <TableColumn fx:id="registered" prefWidth="93.3460693359375" style="-fx-font-family: Georgia;" text="Registered" />
+                <TableColumn fx:id="avalible" prefWidth="79.28558349609375" style="-fx-font-family: Georgia; radius: 90;" text="Available" />
+                <TableColumn fx:id="status" prefWidth="64.21441650390625" style="-fx-font-family: Georgia;" text="Status" />
+            </columns>
+        </TableView>
+        <ChoiceBox fx:id="LangChoiceBox" layoutX="660.0" layoutY="12.0" prefHeight="26.0" prefWidth="98.0" style="-fx-background-radius: 90; -fx-background-color: black;" />
+    </children>
 </Pane>

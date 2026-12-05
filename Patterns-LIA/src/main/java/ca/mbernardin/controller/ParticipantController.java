@@ -1,4 +1,5 @@
 package ca.mbernardin.controller;
+import ca.mbernardin.service.SceneManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -8,22 +9,14 @@ import javafx.scene.control.TableView;
 import ca.mbernardin.model.Conference;
 import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
 import ca.mbernardin.service.ParticipantService;
-import ca.mbernardin.service.LoggingService;
 import ca.mbernardin.model.Session;
 import java.sql.Date;
 import java.util.Locale;
 import java.util.Set;
 import javafx.collections.FXCollections;
-import javafx.scene.control.Alert;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleStringProperty;
-import java.io.IOException;
-import java.net.URL;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
 
 
 	/**
@@ -31,8 +24,7 @@ import javafx.stage.Stage;
 	 * @author Manal
 	 */
 	public class ParticipantController {
-		 
-
+		private Session session = Session.getInstance();
 	    @FXML
 	    private ChoiceBox<Locale> LangChoiceBox;
 	    @FXML
@@ -76,16 +68,14 @@ import javafx.stage.Stage;
 	    @FXML
 	    public void initialize() {
 	    	LangChoiceBox.getItems().addAll(Locale.CANADA, Locale.CANADA_FRENCH);
-	    	LangChoiceBox.setValue(Session.getLocale());
+	    	LangChoiceBox.setValue(session.getLocale());
 	    	
-
 	        id.setCellValueFactory(new PropertyValueFactory<>("conferenceId"));
 	        tiltle.setCellValueFactory(new PropertyValueFactory<>("title"));
 	        capacity.setCellValueFactory(new PropertyValueFactory<>("capacity"));
 	        location.setCellValueFactory(new PropertyValueFactory<>("location"));
 	        startDateTime.setCellValueFactory(new PropertyValueFactory<>("startDate"));
 	        endDateTime.setCellValueFactory(new PropertyValueFactory<>("endDate"));
-	        
 	        registered.setCellValueFactory(cell -> {
 	            int count = ParticipantService.countRegistered(cell.getValue().getConferenceId());
 	            if(count == -1) {
@@ -102,7 +92,6 @@ import javafx.stage.Stage;
 	            return new ReadOnlyObjectWrapper<Integer>(
 	                Math.max(0, conference.getCapacity() - count));
 	        });
-
 	        status.setCellValueFactory(cell -> {
 	            Conference conference = cell.getValue();
 	             int count = ParticipantService.countRegistered(conference.getConferenceId());
@@ -124,7 +113,7 @@ import javafx.stage.Stage;
 	    @FXML
 	    void JoinWaitingList(ActionEvent event) {
 	        Conference selected =partTableView.getSelectionModel().getSelectedItem();
-	        int userId = Session.getCurrentUserId();
+	        int userId = session.getCurrentUserId();
 	        if(selected == null) {
 	            showError("Please select a conference.");
 	            return;
@@ -147,33 +136,16 @@ import javafx.stage.Stage;
 	    * @param event the profile button event
 	    */
 	    @FXML
-	    void MyProfile(ActionEvent event) {
-	        try{
-	            Parent root = FXMLLoader.load(getClass().getResource("/ca/mbernardin/view/myProfile.fxml"));
-	            Stage stage = (Stage) profilrButton.getScene().getWindow();
-	            stage.setScene(new Scene(root));
-	            stage.show();
-
-	        }catch(IOException e){
-	            LoggingService.logIO(e);
-	            showError("Unable to open My Profile.");
-	        }
+	   void MyProfile(ActionEvent event) {
+	    SceneManager.setMain("myProfile", "My Profile");
 	    }
 	   /**
 	    * Opens the participant's subscriptions.
 	    * @param event the subscription button event
 	    */
 	   @FXML
-	   void MySubscription(ActionEvent event) {
-		   try{
-	           Parent root = FXMLLoader.load(getClass().getResource("/ca/mbernardin/view/MySubscription.fxml"));
-	           Stage stage = (Stage) subButton.getScene().getWindow();
-	           stage.setScene(new Scene(root));
-	           stage.show();
-	       }catch(IOException e) {
-	    	   LoggingService.logIO(e);
-	           showError("Unable to open My Subscription window.");
-	       }
+	    void MySubscription(ActionEvent event) {
+		 SceneManager.setMain("mySubscription", "My Subscriptions");   
 	   }
 
 	    /**
@@ -182,22 +154,8 @@ import javafx.stage.Stage;
 	     */
 	    @FXML
 	    void Logout(ActionEvent event) {
-
-	        try{
-	            URL location = getClass().getResource("/ca/mbernardin/view/login.fxml");
-	            if(location == null) {
-	                showError("Login screen is unavailable.");
-	                return;
-	            }
-	            Parent root = FXMLLoader.load(location);
-	            Stage stage = (Stage) LogoutButton.getScene().getWindow();
-	            Session.clear();
-	            stage.setScene(new Scene(root));
-	            stage.show();
-	        }catch(IOException e) {
-	        	LoggingService.logIO(e);
-	            showError("Unable to open the login screen.");
-	        }
+	       session.clear();
+	       SceneManager.setMain("login", "Login");
 	    }
 	   
 	    /**
@@ -216,7 +174,7 @@ import javafx.stage.Stage;
 	    @FXML
 	    void Register(ActionEvent event) {
 	        Conference selected = partTableView.getSelectionModel().getSelectedItem();
-	        int userId = Session.getCurrentUserId();
+	        int userId = session.getCurrentUserId();
 
 	        if(selected == null) {
 	            showError("Please select a conference.");
@@ -249,11 +207,7 @@ import javafx.stage.Stage;
 	            showError("Please select a conference.");
 	            return;
 	        }
-	        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-	        alert.setTitle("Conference Details");
-	        alert.setHeaderText(selected.getTitle());
-	        alert.setContentText("Location: " + selected.getLocation()+ "\nCapacity: " + selected.getCapacity()+ "\nStart Date: " + selected.getStartDate()+ "\nEnd Date: " + selected.getEndDate());
-	        alert.showAndWait();
+	        SceneManager.showInfo("Title: " + selected.getTitle()+ "\nLocation: "  + selected.getLocation() + "\nCapacity: " + selected.getCapacity()+"\nStart Date: "+ selected.getStartDate()+"\nEnd Date: " + selected.getEndDate(), "Conference Details");;
 	    }
 	   
 	    /**
@@ -261,11 +215,7 @@ import javafx.stage.Stage;
 	     * @param message the error message
 	     */
 	    private void showError(String message) {
-	        Alert alert = new Alert(Alert.AlertType.ERROR);
-	        alert.setTitle("Participant Error");
-	        alert.setHeaderText(null);
-	        alert.setContentText(message);
-	        alert.showAndWait();
+	        SceneManager.showError(message, "Participant Error");
 	    }
 	    /**
 	     * Loads conferences from the database.
@@ -283,11 +233,7 @@ import javafx.stage.Stage;
 	     * @param message the success message
 	     */
 	    private void showSuccess(String message) {
-	        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-	        alert.setTitle("Success");
-	        alert.setHeaderText(null);
-	        alert.setContentText(message);
-	        alert.showAndWait();
+	        SceneManager.showError(message, "Successs");
 	    }
 
 	}

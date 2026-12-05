@@ -1,0 +1,48 @@
+.root {
+    -fx-font-family: "Georgia";
+    -fx-background-color: #e5e5e5;
+}
+
+.label {
+    -fx-text-fill: #1b1b1b;
+}
+
+/* black pill button (default) */
+.button {
+    -fx-background-color: black;
+    -fx-background-radius: 90;
+    -fx-text-fill: white;
+}
+
+/* outlined pill button: add styleClass="secondary" */
+.button.secondary {
+    -fx-background-color: transparent;
+    -fx-border-color: black;
+    -fx-border-radius: 90;
+    -fx-text-fill: black;
+}
+
+/* pill inputs */
+.text-field, .password-field {
+    -fx-background-color: white;
+    -fx-background-radius: 90;
+}
+
+/* black language switcher: add styleClass="lang-switch" */
+.choice-box.lang-switch {
+    -fx-background-color: black;
+    -fx-background-radius: 90;
+}
+.choice-box.lang-switch > .label {
+    -fx-text-fill: white;
+
+}
+.choice-box.lang-switch > .open-button > .arrow {
+    -fx-background-color: white;
+}
+
+.table-view {
+    -fx-border-color: black;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}

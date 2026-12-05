@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="355.0" prefWidth="311.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="355.0" prefWidth="311.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.LoginController" stylesheets="../css/styles.css">
    <children>
       <Button fx:id="loginButton" layoutX="63.0" layoutY="261.0" mnemonicParsing="false" onAction="#Login" prefHeight="26.0" prefWidth="102.0" style="-fx-background-radius: 90; -fx-background-color: black;" text="Login" textFill="WHITE" />
       <Button fx:id="signupButton" layoutX="180.0" layoutY="262.0" mnemonicParsing="false" onAction="#SignUp" prefHeight="26.0" prefWidth="102.0" style="-fx-background-radius: 90; -fx-background-color: black;" text="Sign up " textFill="WHITE" />
@@ -29,6 +29,6 @@
          </font>
       </Label>
       <PasswordField fx:id="passwordField" layoutX="80.0" layoutY="201.0" prefHeight="26.0" prefWidth="189.0" style="-fx-background-radius: 90;" />
-      <ChoiceBox fx:id="LangCoiceBox" layoutX="217.0" layoutY="8.0" prefHeight="26.0" prefWidth="86.0" style="-fx-background-radius: 90; -fx-background-color: black;" />
+      <ChoiceBox fx:id="LangChoiceBox" layoutX="217.0" layoutY="8.0" prefHeight="26.0" prefWidth="86.0" style="-fx-background-radius: 90; -fx-background-color: black;" />
    </children>
 </Pane>

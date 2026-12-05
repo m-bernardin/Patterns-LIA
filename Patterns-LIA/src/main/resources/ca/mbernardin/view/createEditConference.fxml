@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="409.0" prefWidth="388.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="409.0" prefWidth="388.0" stylesheets="../css/styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.CreateEditConferenceController">
    <children>
       <Label fx:id="mainLabel" layoutX="14.0" layoutY="15.0" prefHeight="26.0" prefWidth="247.0" text="Create/Edit Conference">
          <font>
@@ -37,10 +37,10 @@
       <TextField fx:id="locTextField" layoutX="16.0" layoutY="337.0" prefHeight="26.0" prefWidth="358.0" style="-fx-background-radius: 90;" />
       <Button fx:id="createButton" layoutX="212.0" layoutY="375.0" mnemonicParsing="false" onAction="#CreateConference" prefHeight="26.0" prefWidth="74.0" style="-fx-background-radius: 90; -fx-background-color: black; -fx-font-family: Georgia;" text="Create" textFill="WHITE" />
       <Button fx:id="saveButton" layoutX="294.0" layoutY="375.0" mnemonicParsing="false" onAction="#SaveConference" prefHeight="26.0" prefWidth="74.0" style="-fx-background-radius: 90; -fx-background-color: black; -fx-font-family: Georgia;" text="Save" textFill="WHITE" />
-      <DatePicker fx:id="eDatePicker" layoutX="19.0" layoutY="212.0" prefHeight="26.0" prefWidth="161.0" />
+      <DatePicker fx:id="sDatePicker" layoutX="19.0" layoutY="212.0" prefHeight="26.0" prefWidth="161.0" />
       <DatePicker fx:id="eDatePicker" layoutX="20.0" layoutY="266.0" prefHeight="26.0" prefWidth="161.0" />
       <ComboBox fx:id="sTimeComboBox" layoutX="220.0" layoutY="213.0" prefHeight="26.0" prefWidth="150.0" style="-fx-background-radius: 90;" />
-      <ComboBox fx:id="sTimeComboBox" layoutX="219.0" layoutY="267.0" prefHeight="26.0" prefWidth="150.0" style="-fx-background-radius: 90;" />
+      <ComboBox fx:id="eTimeComboBox" layoutX="219.0" layoutY="267.0" prefHeight="26.0" prefWidth="150.0" style="-fx-background-radius: 90;" />
       <ChoiceBox fx:id="LangChoiceBox" layoutX="275.0" layoutY="15.0" prefHeight="26.0" prefWidth="99.0" style="-fx-background-radius: 90;" />
    </children>
 </Pane>
