@@ -45,6 +45,7 @@ public class MySubscriptionsController {
 
     private final ObservableList<SubscriptionRow> subscriptions = FXCollections.observableArrayList();
 
+    private Session session = Session.getInstance();
     /**
      * Initializes this controller: sets up the table, the language selector,
      * populates text, and loads the current user's subscriptions.
@@ -52,10 +53,10 @@ public class MySubscriptionsController {
     @FXML
     void initialize() {
         languageField.getItems().addAll(Locale.ENGLISH, Locale.FRENCH);
-        languageField.setValue(Session.getLocale());
+        languageField.setValue(session.getLocale());
         languageField.valueProperty().addListener((obs, oldV, newV) -> {
             if (newV == null || newV.equals(oldV)) return;
-            Session.setLocale(newV);
+            session.setLocale(newV);
             SceneManager.setMain("mySubscription", I18n.translate("mySubscriptions.titleLbl"));
         });
 
@@ -118,7 +119,7 @@ public class MySubscriptionsController {
                     I18n.translate("mySubscriptions.errorTitle"));
             return;
         }
-        int userId = Session.getCurrentUserId();
+        int userId = session.getCurrentUserId();
         if (userId < 0) {
             SceneManager.showError(
                     I18n.translate("mySubscriptions.notLoggedIn"),
@@ -170,7 +171,7 @@ public class MySubscriptionsController {
      */
     private ObservableList<SubscriptionRow> loadRows() {
         ObservableList<SubscriptionRow> rows = FXCollections.observableArrayList();
-        int userId = Session.getCurrentUserId();
+        int userId = session.getCurrentUserId();
         if (userId < 0) return rows;
 
         Set<Subscription> all = SubscriptionDatabaseAccessObject.getAll();

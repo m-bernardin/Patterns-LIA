@@ -31,6 +31,7 @@ public class MyProfileController {
     @FXML private Button backBttn;
     @FXML private Button saveBttn;
 
+    private Session session = Session.getInstance();
     /**
      * Initializes this controller: populates all text (based on current Locale)
      * and fills the fields with the current user's data.
@@ -58,7 +59,7 @@ public class MyProfileController {
      * Loads the current user's data into the text fields.
      */
     private void populateFields() {
-        User u = UserDatabaseAccessObject.getById(Session.getCurrentUserId());
+        User u = UserDatabaseAccessObject.getById(session.getCurrentUserId());
         if (u == null) {
             SceneManager.showError(
                     I18n.translate("myProfile.loadError"),
