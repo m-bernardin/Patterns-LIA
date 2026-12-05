@@ -7,7 +7,7 @@ import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.Session;
 import ca.mbernardin.model.Subscription;
 import ca.mbernardin.model.SubscriptionRow;
-
+import ca.mbernardin.service.SceneManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
