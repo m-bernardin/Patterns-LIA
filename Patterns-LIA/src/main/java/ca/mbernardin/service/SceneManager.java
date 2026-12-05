@@ -82,6 +82,7 @@ public class SceneManager{
             return root;
         }
         catch(IOException e){
+            e.printStackTrace();
             LoggingService.logIO(e);
             return null;
         }

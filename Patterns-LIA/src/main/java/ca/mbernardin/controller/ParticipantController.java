@@ -40,7 +40,7 @@ import javafx.beans.property.SimpleStringProperty;
 	    @FXML
 	    private TableColumn<Conference, Integer> id;
 	    @FXML
-	    private TableColumn<Conference, String> location;
+	    private TableColumn<Conference, String> locationCol;
 	    @FXML
 	    private TableView<Conference> partTableView;
 	    @FXML
@@ -73,7 +73,7 @@ import javafx.beans.property.SimpleStringProperty;
 	        id.setCellValueFactory(new PropertyValueFactory<>("conferenceId"));
 	        tiltle.setCellValueFactory(new PropertyValueFactory<>("title"));
 	        capacity.setCellValueFactory(new PropertyValueFactory<>("capacity"));
-	        location.setCellValueFactory(new PropertyValueFactory<>("location"));
+	        locationCol.setCellValueFactory(new PropertyValueFactory<>("location"));
 	        startDateTime.setCellValueFactory(new PropertyValueFactory<>("startDate"));
 	        endDateTime.setCellValueFactory(new PropertyValueFactory<>("endDate"));
 	        registered.setCellValueFactory(cell -> {

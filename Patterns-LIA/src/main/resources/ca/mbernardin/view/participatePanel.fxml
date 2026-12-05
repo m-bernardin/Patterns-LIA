@@ -30,7 +30,7 @@
             <columns>
                 <TableColumn fx:id="id" prefWidth="43.63740921020508" style="-fx-font-family: Georgia;" text="ID" />
                 <TableColumn fx:id="tiltle" prefWidth="51.351806640625" style="-fx-font-family: Georgia;" text="Title" />
-                <TableColumn fx:id="location" prefWidth="82.71438598632812" style="-fx-font-family: Georgia;" text="Location" />
+                <TableColumn fx:id="locationCol" prefWidth="82.71438598632812" style="-fx-font-family: Georgia;" text="Location" />
                 <TableColumn fx:id="startDateTime" prefWidth="126.93952941894531" style="-fx-font-family: Georgia;" text="Start Date &amp;Time" />
                 <TableColumn fx:id="endDateTime" prefWidth="126.84597778320312" style="-fx-font-family: Georgia; -fx-background-radius: 90;" text="Start Date &amp;Time" />
                 <TableColumn fx:id="capacity" prefWidth="68.15390014648438" style="-fx-font-family: Georgia;" text="Capacity" />

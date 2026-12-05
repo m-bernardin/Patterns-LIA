@@ -91,7 +91,7 @@ public class UserDatabaseAccessObject extends DatabaseAccessObject{
      */
     public static boolean create(String full_name,String email,int age,String hashedPassword){
         try(Connection connection=DriverManager.getConnection(target);
-            PreparedStatement inserter=connection.prepareStatement("INSERT INTO User(full_name,email,age) VALUES(?,?,?,'Participant');");){
+            PreparedStatement inserter=connection.prepareStatement("INSERT INTO User(full_name,email,age,usertype) VALUES(?,?,?,'Participant');");){
                 inserter.setString(1,full_name);
                 inserter.setString(2,email);
                 inserter.setInt(3,age);
