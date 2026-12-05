@@ -72,7 +72,7 @@ public class SceneManager{
     }
     /**
      * Loads into a {@link Parent} the fxml with the provided name.
-     * @param target - the name of teh fxml to be loaded.
+     * @param target - the name of the fxml to be loaded.
      */
     public static Parent loadScene(String target){
         try{

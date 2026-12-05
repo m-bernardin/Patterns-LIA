@@ -1,7 +1,10 @@
 package ca.mbernardin.service;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 import java.sql.Date;
 import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
+import ca.mbernardin.model.Conference;
 
 /**
 * Handles conference business rules.
@@ -53,5 +56,11 @@ public class ConferenceService {
          && ConferenceDatabaseAccessObject.updateLocation(conferenceId, location);
           return isUpdate;
    }
-
+    // TODO javadocs
+    public static Set<Integer> getIds(){
+        Set<Conference> confs=ConferenceDatabaseAccessObject.getAll();
+        Set<Integer> ids=new HashSet<>();
+        confs.forEach(t->ids.add(t.getConferenceId()));
+        return ids;
+    } 
 }

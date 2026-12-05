@@ -49,12 +49,16 @@ public class AdminPanelController {
      * Automatically called when adminPanel.fxml is loaded.
      */
     @FXML public void initialize(){
+        if(!Session.getCurrentUser().getUsertype().equals("Administrator")){
+            SceneManager.showError(I18n.translate("alerts.accessDeniedMessage"),I18n.translate("alerts.accessDeniedTitle"));
+            logout();
+        }
         populateText();
         setupTable();
         loadTable();
     }
     /**
-     * Toggles the displayed lannguage.
+     * Toggles the displayed language.
      * Called when the user clicks on {@link #langSwitchBttn}.
      */
     @FXML public void switchLang(){
