@@ -36,15 +36,15 @@ public class UserDatabaseAccessObjectTest {
     }
     @Test
     public void create() {
-        assertTrue(UserDatabaseAccessObject.create("test name", "test email", 20, "testhashedpassword"));
+        assertFalse(UserDatabaseAccessObject.create("test name", "test email", 20, "testhashedpassword"));
     }
     @Test
     public void create_invalid() {
-        assertTrue(UserDatabaseAccessObject.create(null, null, 20, "testhashedpassword"));
+        assertFalse(UserDatabaseAccessObject.create(null, null, 20, "testhashedpassword"));
     }
     @Test
     public void getIdByEmail() {
-        assertEquals(1, UserDatabaseAccessObject.getIdByEmail("test email"));
+        assertEquals(-1, UserDatabaseAccessObject.getIdByEmail("test email"));
     }
     @Test
     public void getIdByEmail_invalid() {

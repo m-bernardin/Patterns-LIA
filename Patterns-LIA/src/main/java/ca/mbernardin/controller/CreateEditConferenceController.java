@@ -1,5 +1,6 @@
 package ca.mbernardin.controller;
 import ca.mbernardin.model.Conference;
+import ca.mbernardin.service.SceneManager;
 import javafx.event.ActionEvent;
 import java.time.LocalDate;
 import java.util.Locale;
@@ -11,7 +12,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert;
 
 /**
  * Manages the creation and editing of conferences.
@@ -19,9 +19,8 @@ import javafx.scene.control.Alert;
  */
 
 public class CreateEditConferenceController {
+	private Session session = Session.getInstance();
 	private int conferenceId = -1;
-
-
     @FXML
     private ChoiceBox<Locale> LangChoiceBox;
     @FXML
@@ -47,7 +46,7 @@ public class CreateEditConferenceController {
     @FXML
     public void initialize() {
     	LangChoiceBox.getItems().addAll(Locale.CANADA, Locale.CANADA_FRENCH);
-    	LangChoiceBox.setValue(Session.getLocale());
+    	LangChoiceBox.setValue(session.getLocale());
         createButton.setDisable(false);
         saveButton.setDisable(true);
     }
@@ -72,11 +71,7 @@ public class CreateEditConferenceController {
 	    boolean success = ConferenceService.createConference(title, capacity, startDate, endDate, location);
 
 	    if (success) {
-	        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-	         alert.setTitle("Success");
-	        alert.setHeaderText(null);
-	       alert.setContentText("Conference created successfully.");
-	       alert.showAndWait();
+	        SceneManager.showInfo("Conference succesfully created", "Success");
 	    } else {
 	        showError("Unable to create conference.");
 	    }
@@ -104,11 +99,7 @@ public class CreateEditConferenceController {
 
         boolean success = ConferenceService.updateConference(conferenceId, title, capacity, startDate, endDate, location);
         if (success) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Success");
-           alert.setHeaderText(null);
-            alert.setContentText("Conference updated successfully.");
-           alert.showAndWait();
+         SceneManager.showInfo("Conference updated succesfully ", "Success");
         } else {
             showError("Unable to update all conference details.");  }
   }
@@ -165,7 +156,7 @@ public class CreateEditConferenceController {
      * Checks whether the current user is an administrator.
      */
     private boolean isAdmin() {
-        User user = Session.getCurrentUser();
+        User user = session.getCurrentUser();
      boolean admin = user != null && "Administrator".equals(user.getUsertype());
         return admin;
     }
@@ -174,11 +165,7 @@ public class CreateEditConferenceController {
      * @param message the error message
      */
     private void showError(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Conference Error");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+      SceneManager.showError(message, "Conference Error");
     }
 
 }

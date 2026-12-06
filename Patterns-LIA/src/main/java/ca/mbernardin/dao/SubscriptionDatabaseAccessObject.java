@@ -234,4 +234,24 @@ public class SubscriptionDatabaseAccessObject extends DatabaseAccessObject{
             return null;
         }
     }
+    // TODO javadocs
+    public static Subscription getSubscription(int user_id,int conference_id){
+        try(Connection connection=DriverManager.getConnection(target);
+            PreparedStatement query=connection.prepareStatement("SELECT * FROM Subscription WHERE conference_id=? AND user_id=?;");){
+                query.setInt(1,conference_id);
+                query.setInt(2,user_id);
+                ResultSet resultSet=query.executeQuery();
+                if(resultSet.next()){
+                    int subscription_id=resultSet.getInt("subscription_id");
+                    boolean waitinglist_status=resultSet.getBoolean("waitinglist_status");
+                    Date waitinglist_position=resultSet.getDate("waitinglist_position");
+                    return new Subscription(subscription_id,user_id,conference_id,waitinglist_status,waitinglist_position);
+                }
+                return  null;
+        }
+        catch(SQLException e){
+            LoggingService.logSQL(e);
+            return null;
+        }
+    }
 }

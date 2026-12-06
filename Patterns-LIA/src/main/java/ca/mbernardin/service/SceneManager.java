@@ -43,7 +43,7 @@ public class SceneManager{
      * @param title - the new title for the stage.
      */
     public static void setMain(String target,String title){
-        activeStages.get("main").setScene(loadScene(target).getScene());
+        activeStages.get("main").setScene(new javafx.scene.Scene(loadScene(target)));
         activeStages.get("main").setTitle(title);
         activeStages.get("main").show();
     }
@@ -55,7 +55,7 @@ public class SceneManager{
     public static void openWindow(String target,String title)throws DuplicateStageException{
         if(activeStages.containsKey(target))throw new DuplicateStageException();
         Stage stage=new Stage();
-        stage.setScene(loadScene(target).getScene());
+        stage.setScene(new javafx.scene.Scene(loadScene(target)));
         stage.setTitle(title);
         stage.show();
         activeStages.put(target,stage);
@@ -65,22 +65,24 @@ public class SceneManager{
      * @param target - the name of the window to be closed.
      */
     public static void closeWindow(String target){
-        if(activeStages.containsKey(target))return;
+        if(!activeStages.containsKey(target))return;
         Stage targetStage=activeStages.get(target);
         targetStage.close();
         activeStages.remove(target);
     }
     /**
      * Loads into a {@link Parent} the fxml with the provided name.
-     * @param target - the name of teh fxml to be loaded.
+     * @param target - the name of the fxml to be loaded.
      */
     public static Parent loadScene(String target){
         try{
-            FXMLLoader loader=new FXMLLoader(App.class.getResource(target+".fxml"));
+            FXMLLoader loader=new FXMLLoader(App.class.getResource("view/"+target+".fxml"));
+            Parent root=loader.load();
             activeControllers.put(target,loader.getController());
-            return loader.load();
+            return root;
         }
         catch(IOException e){
+            e.printStackTrace();
             LoggingService.logIO(e);
             return null;
         }

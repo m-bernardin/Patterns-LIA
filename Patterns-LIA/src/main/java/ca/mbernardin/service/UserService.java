@@ -1,7 +1,11 @@
 package ca.mbernardin.service;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import ca.mbernardin.dao.UserDatabaseAccessObject;
 import ca.mbernardin.model.Session;
+import ca.mbernardin.model.User;
 import ca.mbernardin.service.exceptions.InvalidFormatException;
 
 /**
@@ -57,7 +61,7 @@ public class UserService {
      * @param name - the name to validate.
      * @return true if the name is valid; false otherwise.
      */
-    public static boolean isValidName(String name){return AccountValidator.validateName(name);}
+    public static boolean isValidName(String name){return AccountValidator.validateName(name.trim() + " ");}
 
     /**
      * Checks whether the provided email matches the required format.
@@ -85,5 +89,11 @@ public class UserService {
         catch(NumberFormatException e){
             return -1;
         }
+    }
+    public static Set<Integer> getIds(){
+        Set<User> confs=UserDatabaseAccessObject.getAll();
+        Set<Integer> ids=new HashSet<>();
+        confs.forEach(t->ids.add(t.getUserId()));
+        return ids;
     }
 }
