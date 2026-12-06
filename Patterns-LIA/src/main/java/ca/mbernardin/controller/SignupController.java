@@ -32,6 +32,8 @@ public class SignupController {
     @FXML private TextField psswdField;
     @FXML private Button backBttn;
     @FXML private Button validateBttn;
+
+    private Session session = Session.getInstance();
     /**
      * Intializes this controller by populating the text of all elements, based on current Locale.
      * Automatically called when signup.fxml is loaded.
@@ -46,7 +48,7 @@ public class SignupController {
      */
     @FXML
     public void switchLang(){
-        Session.toggleLocale();
+        session.toggleLocale();
         populateText();
     }
     /**

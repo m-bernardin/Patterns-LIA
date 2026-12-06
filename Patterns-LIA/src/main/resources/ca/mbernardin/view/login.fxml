@@ -25,6 +25,6 @@
          </font>
       </Label>
       <PasswordField fx:id="passwordField" layoutX="95.0" layoutY="216.0" prefHeight="26.0" prefWidth="189.0" style="-fx-background-radius: 90;" />
-      <Button fx:id="signupButton1" layoutX="218.0" layoutY="22.0" mnemonicParsing="false" onAction="#SignUp" prefHeight="26.0" prefWidth="74.0" style="-fx-background-radius: 90; -fx-background-color: black;" text="EN/FR" textFill="WHITE" />
+      <Button fx:id="lang" layoutX="218.0" layoutY="22.0" mnemonicParsing="false" onAction="#switchLang" prefHeight="26.0" prefWidth="74.0" style="-fx-background-radius: 90; -fx-background-color: black;" text="EN/FR" textFill="WHITE" />
    </children>
 </Pane>

@@ -15,7 +15,7 @@
             <font>
                 <Font size="15.0" />
             </font></Label>
-        <Button fx:id="LogoutButton" layoutX="581.0" layoutY="21.0" mnemonicParsing="false" onAction="#Logout" prefHeight="40.0" prefWidth="67.0" styleClass="secondary" text="Logout" textFill="WHITE" />
+        <Button fx:id="LogoutButton" layoutX="611.0" layoutY="24.0" mnemonicParsing="false" onAction="#Logout" prefHeight="40.0" prefWidth="67.0" styleClass="secondary" text="Logout" textFill="WHITE" />
         <Button fx:id="detailButton" layoutX="19.0" layoutY="519.0" mnemonicParsing="false" onAction="#ViewDetail" prefHeight="40.0" style="-fx-background-color: black; -fx-background-radius: 90;" text="View Detail" textFill="#fffefe" />
         <Button fx:id="registerButton" layoutX="109.0" layoutY="519.0" mnemonicParsing="false" onAction="#Register" prefHeight="40.0" style="-fx-background-color: black; -fx-background-radius: 90;" text="Register" textFill="WHITE" />
         <Button fx:id="waitlistButton" layoutX="183.0" layoutY="519.0" mnemonicParsing="false" onAction="#JoinWaitingList" prefHeight="40.0" style="-fx-background-color: black; -fx-background-radius: 90;" text="Join Waiting List" textFill="WHITE" />
@@ -35,6 +35,6 @@
                 <TableColumn fx:id="status" prefWidth="64.21441650390625" style="-fx-font-family: Georgia;" text="Status" />
             </columns>
         </TableView>
-        <ChoiceBox fx:id="LangChoiceBox" layoutX="660.0" layoutY="21.0" prefHeight="40.0" prefWidth="98.0" style="-fx-background-radius: 90; -fx-background-color: black;" styleClass="lang-switch" />
+      <Button fx:id="lang" layoutX="681.0" layoutY="24.0" mnemonicParsing="false" onAction="#switchLang" prefHeight="40.0" prefWidth="77.0" style="-fx-background-color: black; -fx-background-radius: 90;" text="EN/FR" textFill="#fffefe" />
     </children>
 </Pane>

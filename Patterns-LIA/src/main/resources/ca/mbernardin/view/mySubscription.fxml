@@ -40,7 +40,7 @@
             <Font name="Georgia" size="12.0" />
          </font>
       </Button>
-      <Button fx:id="cancelBttn1" layoutX="682.0" layoutY="45.0" mnemonicParsing="false" onAction="#cancelSubscriptionButton" prefHeight="25.0" prefWidth="66.0" style="-fx-background-color: black; -fx-background-radius: 90;" text="EN/FR" textFill="WHITE">
+      <Button fx:id="lang" layoutX="682.0" layoutY="45.0" mnemonicParsing="false" onAction="#switchLang" prefHeight="25.0" prefWidth="66.0" style="-fx-background-color: black; -fx-background-radius: 90;" text="EN/FR" textFill="WHITE">
          <font>
             <Font name="Georgia" size="12.0" />
          </font>
