@@ -61,7 +61,7 @@ public class UserService {
      * @param name - the name to validate.
      * @return true if the name is valid; false otherwise.
      */
-    public static boolean isValidName(String name){return AccountValidator.validateName(name);}
+    public static boolean isValidName(String name){return AccountValidator.validateName(name.trim() + " ");}
 
     /**
      * Checks whether the provided email matches the required format.

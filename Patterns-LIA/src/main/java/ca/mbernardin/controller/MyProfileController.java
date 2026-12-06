@@ -86,9 +86,9 @@ public class MyProfileController {
      */
     @FXML
     public void saveChangesButton(ActionEvent actionEvent) {
-        String name  = fullname_tf.getText();
-        String email = email_tf.getText();
-        String age   = age_tf.getText();
+        String name  = fullname_tf.getText().trim();
+        String email = email_tf.getText().trim();
+        String age   = age_tf.getText().trim();
 
         boolean nameOk  = UserService.isValidName(name);
         boolean emailOk = UserService.isValidEmail(email);

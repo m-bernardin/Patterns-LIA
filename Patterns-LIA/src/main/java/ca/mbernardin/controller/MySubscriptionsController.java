@@ -43,7 +43,7 @@ public class MySubscriptionsController {
     @FXML private Button backBttn;
     @FXML private Button refreshBttn;
 
-    private final ObservableList<SubscriptionRow> subscriptions = FXCollections.observableArrayList();
+    private ObservableList<SubscriptionRow> subscriptions = FXCollections.observableArrayList();
 
     private Session session = Session.getInstance();
     /**
@@ -60,13 +60,15 @@ public class MySubscriptionsController {
             SceneManager.setMain("mySubscription", I18n.translate("mySubscriptions.titleLbl"));
         });
 
+        subscriptions = loadRows();
+
         idCol.setCellValueFactory(new PropertyValueFactory<>("conferenceId"));
         conferencesCol.setCellValueFactory(new PropertyValueFactory<>("conference"));
         startDateCol.setCellValueFactory(new PropertyValueFactory<>("startDate"));
         endDateCol.setCellValueFactory(new PropertyValueFactory<>("endDate"));
         statusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        subsTable.setItems(subscriptions);
+        subsTable.setItems(loadRows());
 
         populateText();
         refreshButton();
