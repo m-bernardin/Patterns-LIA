@@ -8,18 +8,17 @@ import ca.mbernardin.model.Session;
 import ca.mbernardin.model.Subscription;
 import ca.mbernardin.model.SubscriptionRow;
 import ca.mbernardin.service.SceneManager;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -27,9 +26,7 @@ import java.util.Set;
  * Controller class for mySubscription.fxml.
  * @author Mohammad
  */
-
 public class MySubscriptionsController {
-    @FXML private ChoiceBox<Locale> languageField;
     @FXML private TableView<SubscriptionRow> subsTable;
     @FXML private TableColumn<SubscriptionRow, String> idCol;
     @FXML private TableColumn<SubscriptionRow, String> conferencesCol;
@@ -42,36 +39,36 @@ public class MySubscriptionsController {
     @FXML private Button cancelBttn;
     @FXML private Button backBttn;
     @FXML private Button refreshBttn;
+    @FXML private Button lang;
 
-    private ObservableList<SubscriptionRow> subscriptions = FXCollections.observableArrayList();
+    private final ObservableList<SubscriptionRow> subscriptions = FXCollections.observableArrayList();
 
-    private Session session = Session.getInstance();
     /**
-     * Initializes this controller: sets up the table, the language selector,
-     * populates text, and loads the current user's subscriptions.
+     * Initializes this controller: sets up the table, populates text,
+     * and loads the current user's subscriptions.
      */
     @FXML
     void initialize() {
-        languageField.getItems().addAll(Locale.ENGLISH, Locale.FRENCH);
-        languageField.setValue(session.getLocale());
-        languageField.valueProperty().addListener((obs, oldV, newV) -> {
-            if (newV == null || newV.equals(oldV)) return;
-            session.setLocale(newV);
-            SceneManager.setMain("mySubscription", I18n.translate("mySubscriptions.titleLbl"));
-        });
-
-        subscriptions = loadRows();
-
         idCol.setCellValueFactory(new PropertyValueFactory<>("conferenceId"));
         conferencesCol.setCellValueFactory(new PropertyValueFactory<>("conference"));
         startDateCol.setCellValueFactory(new PropertyValueFactory<>("startDate"));
         endDateCol.setCellValueFactory(new PropertyValueFactory<>("endDate"));
         statusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        subsTable.setItems(loadRows());
+        subsTable.setItems(subscriptions);
 
         populateText();
         refreshButton();
+    }
+
+    /**
+     * Toggles the displayed language and refreshes all text on the page.
+     * Called when the user clicks on {@link #lang}.
+     */
+    @FXML
+    public void switchLang() {
+        Session.toggleLocale();
+        populateText();
     }
 
     /**
@@ -88,6 +85,7 @@ public class MySubscriptionsController {
         cancelBttn.setText(I18n.translate("mySubscriptions.cancelBttn"));
         backBttn.setText(I18n.translate("mySubscriptions.backBttn"));
         refreshBttn.setText(I18n.translate("mySubscriptions.refreshBttn"));
+        lang.setText(I18n.translate("mySubscriptions.langBttn"));
     }
 
     /**
@@ -121,7 +119,7 @@ public class MySubscriptionsController {
                     I18n.translate("mySubscriptions.errorTitle"));
             return;
         }
-        int userId = session.getCurrentUserId();
+        int userId = Session.getCurrentUserId();
         if (userId < 0) {
             SceneManager.showError(
                     I18n.translate("mySubscriptions.notLoggedIn"),
@@ -173,7 +171,7 @@ public class MySubscriptionsController {
      */
     private ObservableList<SubscriptionRow> loadRows() {
         ObservableList<SubscriptionRow> rows = FXCollections.observableArrayList();
-        int userId = session.getCurrentUserId();
+        int userId = Session.getCurrentUserId();
         if (userId < 0) return rows;
 
         Set<Subscription> all = SubscriptionDatabaseAccessObject.getAll();
