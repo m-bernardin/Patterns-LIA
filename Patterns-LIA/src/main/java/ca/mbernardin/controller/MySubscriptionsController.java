@@ -13,12 +13,12 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.sql.Timestamp;
+import java.time.format.DateTimeFormatter;
+import java.sql.Date;
 import java.util.Set;
 
 /**
@@ -54,6 +54,9 @@ public class MySubscriptionsController {
         startDateCol.setCellValueFactory(new PropertyValueFactory<>("startDate"));
         endDateCol.setCellValueFactory(new PropertyValueFactory<>("endDate"));
         statusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+        showDateTime(startDateCol);
+        showDateTime(endDateCol);
 
         subsTable.setItems(subscriptions);
 
@@ -183,5 +186,22 @@ public class MySubscriptionsController {
             if (conference != null) rows.add(new SubscriptionRow(subscription, conference));
         }
         return rows;
+    }
+    // ned this for date hour thing.
+
+    /**
+     * Displays the date that is formatted in the yyyy-mm-dd then hh-mm format. Need one for every controller that has date in table.
+     * @param column - the table column to format.
+     * @param <T> - the row type of the table.
+     */
+    private static <T> void showDateTime(TableColumn<T, Date> column){
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        column.setCellFactory(col -> new TableCell<T, Date>(){
+            @Override
+            protected void updateItem(Date item, boolean empty){
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : new Timestamp(item.getTime()).toLocalDateTime().format(format));
+            }
+        });
     }
 }

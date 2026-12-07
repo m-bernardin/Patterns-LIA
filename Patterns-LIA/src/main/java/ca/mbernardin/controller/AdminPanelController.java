@@ -1,6 +1,8 @@
 package ca.mbernardin.controller;
 
 import java.sql.Date;
+import java.sql.Timestamp;
+import java.time.format.DateTimeFormatter;
 import java.util.Set;
 
 import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
@@ -14,10 +16,7 @@ import ca.mbernardin.service.exceptions.DuplicateStageException;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
@@ -56,6 +55,8 @@ public class AdminPanelController {
         populateText();
         setupTable();
         loadTable();
+        showDateTime(startCol);
+        showDateTime(endCol);
     }
     /**
      * Toggles the displayed language.
@@ -166,5 +167,16 @@ public class AdminPanelController {
         Set<Conference> prototypeConfs=ConferenceDatabaseAccessObject.getAll();
         prototypeConfs.forEach(t->confs.add(new ConferenceRow(t)));
         confTable.setItems(confs);
+    }
+
+    private static <T> void showDateTime(TableColumn<T, Date> column){
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        column.setCellFactory(col -> new TableCell<T, Date>(){
+            @Override
+            protected void updateItem(Date item, boolean empty){
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : new Timestamp(item.getTime()).toLocalDateTime().format(format));
+            }
+        });
     }
 }

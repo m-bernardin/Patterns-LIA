@@ -12,13 +12,12 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.sql.Date;
+import java.sql.Timestamp;
+import java.time.format.DateTimeFormatter;
 import java.util.Set;
 
 /**
@@ -64,6 +63,9 @@ public class ParticipantController {
 		locationCol.setCellValueFactory(new PropertyValueFactory<>("location"));
 		startDateTime.setCellValueFactory(new PropertyValueFactory<>("startDate"));
 		endDateTime.setCellValueFactory(new PropertyValueFactory<>("endDate"));
+
+		showDateTime(startDateTime);
+		showDateTime(endDateTime);
 
 		registered.setCellValueFactory(cell -> {
 			int count = ParticipantService.countRegistered(cell.getValue().getConferenceId());
@@ -263,5 +265,16 @@ public class ParticipantController {
 			return;
 		}
 		partTableView.setItems(FXCollections.observableArrayList(conferences));
+	}
+
+	private static <T> void showDateTime(TableColumn<T, Date> column){
+		DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+		column.setCellFactory(col -> new TableCell<T, Date>(){
+			@Override
+			protected void updateItem(Date item, boolean empty){
+				super.updateItem(item, empty);
+				setText(empty || item == null ? null : new Timestamp(item.getTime()).toLocalDateTime().format(format));
+			}
+		});
 	}
 }
