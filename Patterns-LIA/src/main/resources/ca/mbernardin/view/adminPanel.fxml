@@ -15,21 +15,21 @@
     <!--ribbon-->
     <HBox fx:id="ribbonBox" prefHeight="55.0" prefWidth="361.0"><children>
           <!--titles-->
-          <Label fx:id="titleLbl" prefHeight="55.0" prefWidth="248.0" styleClass="title" text="Admin Panel">
+          <Label fx:id="titleLbl" prefHeight="55.0" prefWidth="418.0" styleClass="title" text="Admin Panel">
                   <HBox.margin>
-                     <Insets right="225.0" />
+                     <Insets right="20.0" />
                   </HBox.margin>
                   <font>
                      <Font size="20.0" />
                   </font>
                </Label>
-      <Button fx:id="logoutBttn" onAction="#logout" prefHeight="35.0" styleClass="secondary">
+      <Button fx:id="logoutBttn" onAction="#logout" prefHeight="35.0" prefWidth="64.0" styleClass="secondary">
                   <HBox.margin>
                      <Insets right="9.0" top="9.0" />
                   </HBox.margin></Button>
       <Button fx:id="langSwitchBttn" onAction="#switchLang" prefHeight="35.0" styleClass="lang-switch" text="EN/FR">
                   <HBox.margin>
-                     <Insets right="9.0" top="9.0" />
+                     <Insets top="9.0" />
                   </HBox.margin></Button>
     </children>
             <VBox.margin>

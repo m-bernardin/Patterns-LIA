@@ -1,4 +1,5 @@
 package ca.mbernardin.controller;
+import ca.mbernardin.i18n.I18n;
 import ca.mbernardin.model.Conference;
 import ca.mbernardin.service.SceneManager;
 import javafx.event.ActionEvent;
@@ -14,6 +15,7 @@ import ca.mbernardin.service.ConferenceService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 /**
@@ -43,6 +45,24 @@ public class CreateEditConferenceController {
     private TextField startTime;
     @FXML
     private TextField endTime;
+    @FXML
+    private Button backButton;
+    @FXML
+    private Label mainLabel;
+    @FXML
+    private Label titleLabel;
+    @FXML
+    private Label capacityLabel;
+    @FXML
+    private Label sDateLabel;
+    @FXML
+    private Label eDateLabel;
+    @FXML
+    private Label locLabel;
+    @FXML
+    private Label sTimeLabel;
+    @FXML
+    private Label eTimeLabel;
 
 
     /**
@@ -51,8 +71,28 @@ public class CreateEditConferenceController {
      */
     @FXML
     public void initialize() {
+        populateText();
         createButton.setDisable(false);
         saveButton.setDisable(true);
+    }
+    /**
+     * Populates all text on the window, based on current Locale.
+     * Called at initialization.
+     */
+    private void populateText() {
+        mainLabel.setText(I18n.translate("createEditConference.title"));
+        titleLabel.setText(I18n.translate("createEditConference.titleLabel"));
+        capacityLabel.setText(I18n.translate("createEditConference.capacityLabel"));
+        sDateLabel.setText(I18n.translate("createEditConference.sDateLabel"));
+        eDateLabel.setText(I18n.translate("createEditConference.eDateLabel"));
+        sTimeLabel.setText(I18n.translate("createEditConference.sTimeLabel"));
+        eTimeLabel.setText(I18n.translate("createEditConference.eTimeLabel"));
+        locLabel.setText(I18n.translate("createEditConference.locLabel"));
+        createButton.setText(I18n.translate("createEditConference.createBttn"));
+        saveButton.setText(I18n.translate("createEditConference.saveBttn"));
+        backButton.setText(I18n.translate("createEditConference.backBttn"));
+        startTime.setPromptText(I18n.translate("createEditConference.timePrompt"));
+        endTime.setPromptText(I18n.translate("createEditConference.timePrompt"));
     }
     /**
      * Creates a new conference in the database.
@@ -61,7 +101,7 @@ public class CreateEditConferenceController {
     @FXML
     void CreateConference(ActionEvent event) {
         if (!isAdmin()) {
-            showError("Access denied.");
+            showError(I18n.translate("createEditConference.accessDenied"));
             return;
         }
         if (!validateFields()) {
@@ -75,9 +115,9 @@ public class CreateEditConferenceController {
         boolean success = ConferenceService.createConference(title, capacity, startDate, endDate, location);
 
         if (success) {
-            SceneManager.showInfo("Conference succesfully created", "Success");
+            SceneManager.showInfo(I18n.translate("createEditConference.createSuccess"), I18n.translate("createEditConference.successTitle"));
         } else {
-            showError("Unable to create conference.");
+            showError(I18n.translate("createEditConference.createFailure"));
         }
     }
     /**
@@ -86,13 +126,13 @@ public class CreateEditConferenceController {
     @FXML
     void SaveConference(ActionEvent event) {
         if (!isAdmin()) {
-            showError("Access denied.");
+            showError(I18n.translate("createEditConference.accessDenied"));
             return;
         }	if (!validateFields()) {
             return;
         }
         if (conferenceId == -1) {
-            showError("No conference selected.");
+            showError(I18n.translate("createEditConference.noConference"));
             return;
         }
         String title = titleTextField.getText().trim();
@@ -103,9 +143,9 @@ public class CreateEditConferenceController {
 
         boolean success = ConferenceService.updateConference(conferenceId, title, capacity, startDate, endDate, location);
         if (success) {
-            SceneManager.showInfo("Conference updated succesfully ", "Success");
+            SceneManager.showInfo(I18n.translate("createEditConference.updateSuccess"), I18n.translate("createEditConference.successTitle"));
         } else {
-            showError("Unable to update all conference details.");  }
+            showError(I18n.translate("createEditConference.updateFailure"));  }
     }
 
     /**
@@ -114,7 +154,7 @@ public class CreateEditConferenceController {
      */
     public void loadConference(Conference conference) {
         if ( conference ==null) {
-            showError("No conference selected");
+            showError(I18n.translate("createEditConference.noConference"));
             return ;
         }
         conferenceId = conference.getConferenceId();
@@ -138,7 +178,7 @@ public class CreateEditConferenceController {
         if (titleTextField.getText().trim().isEmpty() || locTextField.getText().trim().isEmpty()|| capTextField.getText().trim().isEmpty()
                 || sDatePicker.getValue() == null|| eDatePicker.getValue() == null
                 || startTime.getText().trim().isEmpty() || endTime.getText().trim().isEmpty()) {
-            showError("Please complete all fields.");
+            showError(I18n.translate("createEditConference.completeFields"));
             return false;
         }
         // Validate times (HH:mm)
@@ -148,23 +188,23 @@ public class CreateEditConferenceController {
             start = LocalDateTime.of(sDatePicker.getValue(), parseTime(startTime));
             end = LocalDateTime.of(eDatePicker.getValue(), parseTime(endTime));
         } catch (DateTimeParseException e) {
-            showError("Times must use the format HH:mm (for example 09:00 or 14:30).");
+            showError(I18n.translate("createEditConference.badTime"));
             return false;
         }
         // Validate dates
         if (!ConferenceService.isValidDate(start, end)) {
-            showError("The end must be after the start.");
+            showError(I18n.translate("createEditConference.badRange"));
             return false;
         }
         // Check capacity
         try {
             int capacity = Integer.parseInt(capTextField.getText().trim());
             if (!ConferenceService.isValidCapacity(capacity)) {
-                showError("Capacity must be greater than zero.");
+                showError(I18n.translate("createEditConference.capacityPositive"));
                 return false;
             }
         } catch (NumberFormatException e) {
-            showError("Capacity must be a whole number.");
+            showError(I18n.translate("createEditConference.capacityNumber"));
             return false;
         }
         return true;
@@ -189,7 +229,7 @@ public class CreateEditConferenceController {
      * @param message the error message
      */
     private void showError(String message) {
-        SceneManager.showError(message, "Conference Error");
+        SceneManager.showError(message, I18n.translate("createEditConference.errorTitle"));
     }
 
     @FXML
