@@ -36,7 +36,7 @@ public class ReportBuilder{
     public void setUserId(int userId){this.userId=userId;}
 
     /**
-     * Translates a column header key, falling back to the provided English text if the key is missing.
+     * Translates a column header key, falling back to the provided english text if the key is missing.
      */
     private static String label(String key,String fallback){
         try{

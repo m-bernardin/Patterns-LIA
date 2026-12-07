@@ -57,8 +57,12 @@ public class SceneManager{
         Stage stage=new Stage();
         stage.setScene(new javafx.scene.Scene(loadScene(target)));
         stage.setTitle(title);
-        stage.show();
+        stage.setOnHidden(e->{
+            activeStages.remove(target);
+            activeControllers.remove(target);
+        });
         activeStages.put(target,stage);
+        stage.show();
     }
     /**
      * Closes the window with the provided name.
@@ -67,8 +71,7 @@ public class SceneManager{
     public static void closeWindow(String target){
         if(!activeStages.containsKey(target))return;
         Stage targetStage=activeStages.get(target);
-        targetStage.close();
-        activeStages.remove(target);
+        targetStage.close();   // the onHidden handler removes it from activeStages
     }
     /**
      * Loads into a {@link Parent} the fxml with the provided name.
