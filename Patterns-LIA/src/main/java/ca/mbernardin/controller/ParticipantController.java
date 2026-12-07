@@ -26,7 +26,7 @@ import java.util.Set;
  * @author Manal
  */
 public class ParticipantController {
-	// --- injected fields (data) ---
+
 	@FXML private Button LogoutButton;
 	@FXML private Button detailButton;
 	@FXML private Button registerButton;
@@ -47,10 +47,11 @@ public class ParticipantController {
 	@FXML private TableColumn<Conference, String> status;
 	@FXML private TableColumn<Conference, String> tiltle;
 
-	// --- injected fields (labels for i18n) ---
 	@FXML private Label titleLbl;
 	@FXML private Label welcomeLbl;
 	@FXML private Label tableTitleLbl;
+
+	private Session session = Session.getInstance();
 
 	/**
 	 * Initializes the participant interface.
@@ -107,7 +108,7 @@ public class ParticipantController {
 	 */
 	@FXML
 	public void switchLang() {
-		Session.toggleLocale();
+		session.toggleLocale();
 		populateText();
 		loadConferences();   // reload so Status column re-renders in the new locale
 	}
@@ -146,7 +147,7 @@ public class ParticipantController {
 	@FXML
 	void JoinWaitingList(ActionEvent event) {
 		Conference selected = partTableView.getSelectionModel().getSelectedItem();
-		int userId = Session.getCurrentUserId();
+		int userId = session.getCurrentUserId();
 		if (selected == null) {
 			showError(I18n.translate("participant.selectConference"));
 			return;
@@ -184,7 +185,7 @@ public class ParticipantController {
 	 */
 	@FXML
 	void Logout(ActionEvent event) {
-		Session.clear();
+		session.clear();
 		SceneManager.setMain("login", I18n.translate("login.title"));
 	}
 
@@ -202,7 +203,7 @@ public class ParticipantController {
 	@FXML
 	void Register(ActionEvent event) {
 		Conference selected = partTableView.getSelectionModel().getSelectedItem();
-		int userId = Session.getCurrentUserId();
+		int userId = session.getCurrentUserId();
 
 		if (selected == null) {
 			showError(I18n.translate("participant.selectConference"));

@@ -12,12 +12,12 @@ import java.util.Comparator;
 import java.util.stream.Collectors;
 
 /**
-  Handles participant registration, scheduling overlaps, and waiting-list management.
+ Handles participant registration, scheduling overlaps, and waiting-list management.
  * @author Manal
-**/
+ **/
 public class ParticipantService {
-	
-	 /**
+
+    /**
      * Counts confirmed participants for a conference.
      * excluding participants on the waiting list
      * @param conferenceId the conference ID
@@ -29,9 +29,9 @@ public class ParticipantService {
             return -1;
         }
         return (int) subscriptions.stream()
-        .filter(s -> s.getConference_id() == conferenceId)
-        .filter(s -> !s.isWaitinglist_status())
-        .count();
+                .filter(s -> s.getConference_id() == conferenceId)
+                .filter(s -> !s.isWaitinglist_status())
+                .count();
     }
     /**
      * Checks whether a participant already has a subscription.
@@ -45,7 +45,7 @@ public class ParticipantService {
             return false;
         }
         return subscriptions.stream()
-        .noneMatch(s->s.getUser_id() == userId && s.getConference_id()==conferenceId);
+                .noneMatch(s->s.getUser_id() == userId && s.getConference_id()==conferenceId);
     }
     /**
      *  Registers a participant if seats are available
@@ -54,14 +54,14 @@ public class ParticipantService {
      * @return true if registration is successful 
      */
     public static boolean register(int userId, Conference conference) {
-    	if(conference == null || userId <= 0) {
-    		return false;
-    	}
+        if(conference == null || userId <= 0) {
+            return false;
+        }
         int conferenceId = conference.getConferenceId();
         if(!canSubscribe(userId , conferenceId)) {
-        	return false;
+            return false;
         }
-        int count = countRegistered(conferenceId);   
+        int count = countRegistered(conferenceId);
         if(count == -1 || count >= conference.getCapacity()) {
             return false;
         }
@@ -78,22 +78,22 @@ public class ParticipantService {
      * @return true if successfully added,
      */
     public static boolean joinWaitingList(int userId, Conference conference) {
-    	if(conference == null || userId <= 0 ) {
-    		return false;
-    	}
+        if(conference == null || userId <= 0 ) {
+            return false;
+        }
         int conferenceId = conference.getConferenceId();
         if(!canSubscribe(userId, conferenceId)) {
             return false;
         }
         int count = countRegistered(conferenceId);
-      
+
         if(count == -1 || count < conference.getCapacity()) {
             return false;
         }
         boolean isWaitList = SubscriptionDatabaseAccessObject.create(userId, conferenceId, true, Date.valueOf(LocalDate.now()));
         return isWaitList;
     }
-    
+
     /**
      * Checks whether a conference overlaps an existing registration.
      * @param userId the participant ID
@@ -107,12 +107,12 @@ public class ParticipantService {
         }
         for(Subscription subscription : subscriptions) {
             if(subscription.getUser_id() == userId && !subscription.isWaitinglist_status()) {
-            Conference exist = findConference(subscription.getConference_id());
-           if(exist == null) {
-             throw new IllegalStateException("Unable to retrieve conference.");
-            }
-           if(!conference.getStartDate().after(exist.getEndDate()) && !conference.getEndDate().before(exist.getStartDate())) {
-            return true;
+                Conference exist = findConference(subscription.getConference_id());
+                if(exist == null) {
+                    continue;
+                }
+                if(!conference.getStartDate().after(exist.getEndDate()) && !conference.getEndDate().before(exist.getStartDate())) {
+                    return true;
                 }
             }
         }
@@ -130,9 +130,9 @@ public class ParticipantService {
             return null;
         }
         for(Conference conference : conferences) {
-        if(conference.getConferenceId() == conferenceId) {
-         return conference;
-      }
+            if(conference.getConferenceId() == conferenceId) {
+                return conference;
+            }
         }
         return null;
     }
@@ -158,18 +158,17 @@ public class ParticipantService {
             return false;
         }
         Queue<Subscription> waitingList = subs.stream()
-            .filter(s -> s.getConference_id() == conferenceId)
-            .filter(Subscription::isWaitinglist_status)
-            .sorted(Comparator.comparingInt(Subscription::getSubscription_id))
-            .collect(Collectors.toCollection(LinkedList::new));
+                .filter(s -> s.getConference_id() == conferenceId)
+                .filter(Subscription::isWaitinglist_status)
+                .sorted(Comparator.comparingInt(Subscription::getSubscription_id))
+                .collect(Collectors.toCollection(LinkedList::new));
         while(!waitingList.isEmpty()) {
-         Subscription next = waitingList.poll();
+            Subscription next = waitingList.poll();
             if(!hasOverlaps(next.getUser_id(), conference)) {
                 return SubscriptionDatabaseAccessObject.removeFromWaitingList(next.getUser_id(), conferenceId);
             }
         }
         return false;
     }
-   
-}
 
+}
