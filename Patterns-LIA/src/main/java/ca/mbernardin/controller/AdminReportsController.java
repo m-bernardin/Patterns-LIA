@@ -1,6 +1,6 @@
 package ca.mbernardin.controller;
 
-import java.awt.Button;
+import java.util.ArrayList;
 import java.util.Comparator;
 
 import ca.mbernardin.i18n.I18n;
@@ -13,8 +13,10 @@ import ca.mbernardin.service.SceneManager;
 import ca.mbernardin.service.UserService;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.HBox;
 
@@ -34,24 +36,36 @@ public class AdminReportsController {
     @FXML private TableView<ReportRow> reportsTable;
     @FXML private Button backBttn;
     private ReportBuilder reportBuilder=new ReportBuilder();
+
     @FXML
     public void initialize(){
-        if(!Session.getCurrentUser().getUsertype().equals("Administrator")){
+        if(Session.getCurrentUser()==null||!"Administrator".equals(Session.getCurrentUser().getUsertype())){
             SceneManager.showError(I18n.translate("alerts.accessDeniedMessage"),I18n.translate("alerts.accessDeniedTitle"));
             back();
+            return;
         }
         populateText();
         loadReportSelector();
+        reportSelector.getSelectionModel().select(ReportType.OVERVIEW);
+        updateTypeSelector();
         setTable(ReportType.OVERVIEW);
     }
+
     @FXML
     public void loadReport(){
-        setTable(reportSelector.getSelectionModel().getSelectedItem());
+        ReportType type=reportSelector.getSelectionModel().getSelectedItem();
+        if(type==null){
+            SceneManager.showError(I18n.translate("adminReports.selectReport"),I18n.translate("adminReports.title"));
+            return;
+        }
+        setTable(type);
     }
+
     @FXML
     public void back(){
-        SceneManager.setMain("adminPanel",I18n.translate("adminPanel.title"));
+        SceneManager.setMain("adminPanel", I18n.translate("adminPanel.titleLbl"));
     }
+
     private void loadReportSelector(){
         ObservableList<ReportType> items=reportSelector.getItems();
         items.clear();
@@ -62,11 +76,17 @@ public class AdminReportsController {
         items.add(ReportType.OCCUPANCY);
         items.add(ReportType.UNREGISTERED);
     }
+
     @FXML
     public void updateTypeSelector(){
         ObservableList<Integer> items=typeSelector.getItems();
         items.clear();
-        switch(reportSelector.getSelectionModel().getSelectedItem()){
+        ReportType selected=reportSelector.getSelectionModel().getSelectedItem();
+        if(selected==null){
+            typeSelector.setDisable(true);
+            return;
+        }
+        switch(selected){
             case OVERVIEW: case OCCUPANCY: case UNREGISTERED:
                 typeSelector.setDisable(true);
                 break;
@@ -80,31 +100,46 @@ public class AdminReportsController {
                 break;
         }
         items.sort(Comparator.naturalOrder());
+        if(!items.isEmpty())typeSelector.getSelectionModel().selectFirst();
     }
+
     private void setTable(ReportType type){
+        Integer filter=typeSelector.getSelectionModel().getSelectedItem();
         switch(type){
             case OVERVIEW: case OCCUPANCY: case UNREGISTERED:
                 reportBuilder.setConfId(-1);
                 reportBuilder.setUserId(-1);
                 break;
             case SUBSCRIBERS: case WAITLIST:
-                reportBuilder.setConfId(typeSelector.getSelectionModel().getSelectedItem());
+                if(filter==null){
+                    SceneManager.showError(I18n.translate("adminReports.selectFilter"),I18n.translate("adminReports.title"));
+                    return;
+                }
+                reportBuilder.setConfId(filter);
                 reportBuilder.setUserId(-1);
                 break;
             case SUBSCRIPTIONS:
+                if(filter==null){
+                    SceneManager.showError(I18n.translate("adminReports.selectFilter"),I18n.translate("adminReports.title"));
+                    return;
+                }
                 reportBuilder.setConfId(-1);
-                reportBuilder.setUserId(typeSelector.getSelectionModel().getSelectedItem());
-                break; 
+                reportBuilder.setUserId(filter);
+                break;
         }
-        reportsTable=reportBuilder.buildReport(type);
+        TableView<ReportRow> built=reportBuilder.buildReport(type);
+        if(built==null)return;
+        // Copy the built report into the table that is actually on screen.
+        reportsTable.getColumns().setAll(new ArrayList<TableColumn<ReportRow,?>>(built.getColumns()));
+        reportsTable.setItems(built.getItems());
     }
+
     private void populateText(){
         titleLbl.setText(I18n.translate("adminReports.titleLbl"));
         reportSelectLbl.setText(I18n.translate("adminReports.reportSelectLbl"));
         typeSelectLbl.setText(I18n.translate("adminReports.typeSelectLbl"));
-        loadBttn.setLabel(I18n.translate("adminReports.loadBttn"));
+        loadBttn.setText(I18n.translate("adminReports.loadBttn"));
         tableTitleLbl.setText(I18n.translate("adminReports.tableTitleLbl"));
-        backBttn.setLabel(I18n.translate("adminReports.backBttn"));
-
+        backBttn.setText(I18n.translate("adminReports.backBttn"));
     }
 }

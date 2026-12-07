@@ -1,45 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="ca.mbernardin.controller.SignupController"
-            prefHeight="400.0" prefWidth="600.0"
-            stylesheets="../css/styles.css">
-    <VBox fx:id="wrapper"><children>
+<AnchorPane prefHeight="331.0" prefWidth="295.0" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.SignupController">
+    <VBox fx:id="wrapper" alignment="CENTER" layoutX="14.0" layoutY="11.0" prefHeight="308.0" prefWidth="268.0"><children>
         <!--language switcher-->
-        <Button fx:id="langSwitchBttn" text="EN/FR" onAction="#switchLang"/>
+        <Button fx:id="langSwitchBttn" onAction="#switchLang" styleClass="lang-switch" text="EN/FR">
+            <VBox.margin>
+               <Insets bottom="30.0" left="190.0" />
+            </VBox.margin></Button>
         <!--window title-->
-        <Label fx:id="titleLbl"/>
+        <Label fx:id="titleLbl" styleClass="title">
+            <VBox.margin>
+               <Insets bottom="20.0" top="20.0" />
+            </VBox.margin></Label>
         <!--full name input-->
-        <HBox fx:id="nameBox"><children>
-            <Label fx:id="nameLbl"/>
-            <TextField fx:id="nameField"/>
+        <HBox fx:id="nameBox" alignment="CENTER_RIGHT" prefHeight="30.0" prefWidth="213.0"><children>
+            <Label fx:id="nameLbl" text="hellowdwdwd" />
+            <TextField fx:id="nameField">
+                  <HBox.margin>
+                     <Insets right="20.0" />
+                  </HBox.margin></TextField>
         </children></HBox>
         <!--email input-->
-        <HBox fx:id="emailBox"><children>
-            <Label fx:id="emailLbl"/>
-            <TextField fx:id="emailField"/>
+        <HBox fx:id="emailBox" alignment="CENTER_RIGHT" prefHeight="30.0"><children>
+            <Label fx:id="emailLbl" text="hello" />
+            <TextField fx:id="emailField">
+                  <HBox.margin>
+                     <Insets right="20.0" />
+                  </HBox.margin></TextField>
         </children></HBox>
         <!--age input-->
-        <HBox fx:id="ageBox"><children>
-            <Label fx:id="ageLbl"/>
-            <TextField fx:id="ageField"/>
+        <HBox fx:id="ageBox" alignment="CENTER_RIGHT" prefHeight="30.0"><children>
+            <Label fx:id="ageLbl" text="hello" />
+            <TextField fx:id="ageField">
+                  <HBox.margin>
+                     <Insets right="20.0" />
+                  </HBox.margin></TextField>
         </children></HBox>
         <!--psswd input-->
-        <HBox fx:id="psswdBox"><children>
-            <Label fx:id="psswdLbl"/>
-            <PasswordField fx:id="psswdField"/>
+        <HBox fx:id="psswdBox" alignment="CENTER_RIGHT" prefHeight="30.0"><children>
+            <Label fx:id="psswdLbl" text="hello" />
+            <PasswordField fx:id="psswdField">
+                  <HBox.margin>
+                     <Insets right="20.0" />
+                  </HBox.margin></PasswordField>
         </children></HBox>
         <!--nav buttons-->
-        <HBox fx:id="navBox"><children>
-            <Button fx:id="backBttn" onAction="#back"/>
-            <Button fx:id="validateBttn" onAction="#validate"/>
-        </children></HBox>
+        <HBox fx:id="navBox" alignment="BOTTOM_RIGHT" prefWidth="213.0"><children>
+            <Button fx:id="backBttn" onAction="#back" prefHeight="30.0" styleClass="secondary">
+                  <HBox.margin>
+                     <Insets right="9.0" />
+                  </HBox.margin></Button>
+            <Button fx:id="validateBttn" onAction="#validate" prefHeight="30.0">
+                  <HBox.margin>
+                     <Insets right="9.0" />
+                  </HBox.margin></Button>
+        </children>
+            <VBox.margin>
+               <Insets top="10.0" />
+            </VBox.margin></HBox>
     </children></VBox>
 </AnchorPane>

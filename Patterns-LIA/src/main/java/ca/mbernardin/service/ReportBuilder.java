@@ -7,12 +7,14 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.util.Comparator;
+import java.util.MissingResourceException;
 import java.util.PriorityQueue;
 import java.util.Queue;
 import java.util.Set;
 
 import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
 import ca.mbernardin.dao.SubscriptionDatabaseAccessObject;
+import ca.mbernardin.i18n.I18n;
 import ca.mbernardin.model.Conference;
 import ca.mbernardin.model.OccupancyReportRow;
 import ca.mbernardin.model.OverviewReportRow;
@@ -32,6 +34,19 @@ public class ReportBuilder{
     private int userId;
     public void setConfId(int confId){this.confId=confId;}
     public void setUserId(int userId){this.userId=userId;}
+
+    /**
+     * Translates a column header key, falling back to the provided english text if the key is missing.
+     */
+    private static String label(String key,String fallback){
+        try{
+            return I18n.translate(key);
+        }
+        catch(MissingResourceException e){
+            return fallback;
+        }
+    }
+
     public TableView<ReportRow> buildReport(ReportType type){
         TableView<ReportRow> tableView=new TableView<>();
         TableColumn<ReportRow,String> idCol=new TableColumn<>();
@@ -42,63 +57,80 @@ public class ReportBuilder{
         param1Col.setCellValueFactory(new PropertyValueFactory<>("param1"));
         param2Col.setCellValueFactory(new PropertyValueFactory<>("param2"));
         param3Col.setCellValueFactory(new PropertyValueFactory<>("param3"));
+        boolean hideLastColumn=false;
         switch(type){
             case OVERVIEW:
                 ObservableList<ReportRow> overviewReports=FXCollections.observableArrayList();
                 Set<Conference> conferences=ConferenceDatabaseAccessObject.getAll();
-                for(Conference conf:conferences)overviewReports.add(new OverviewReportRow(conf));
+                if(conferences!=null)for(Conference conf:conferences)overviewReports.add(new OverviewReportRow(conf));
                 overviewReports.sort(Comparator.comparingInt(ReportRow::getId));
                 tableView.setItems(overviewReports);
-                // TODO code to set column names
+                idCol.setText(label("reportCol.id","ID"));
+                param1Col.setText(label("reportCol.title","Title"));
+                param2Col.setText(label("reportCol.capacity","Capacity"));
+                param3Col.setText(label("reportCol.registered","Registered"));
                 break;
             case SUBSCRIBERS:
                 ObservableList<ReportRow> subscriberReports=FXCollections.observableArrayList();
                 Set<User> subscribers=SubscriptionDatabaseAccessObject.getConfirmedSubscribers(confId);
-                for(User subscriber:subscribers)subscriberReports.add(new SubscriberReportRow(subscriber));
+                if(subscribers!=null)for(User subscriber:subscribers)subscriberReports.add(new SubscriberReportRow(subscriber));
                 subscriberReports.sort(Comparator.comparingInt(ReportRow::getId));
                 tableView.setItems(subscriberReports);
-                // TODO code to set column names
+                idCol.setText(label("reportCol.id","ID"));
+                param1Col.setText(label("reportCol.name","Name"));
+                param2Col.setText(label("reportCol.email","Email"));
+                param3Col.setText(label("reportCol.age","Age"));
                 break;
             case WAITLIST:
                 ObservableList<ReportRow> waitlisteeReports=FXCollections.observableArrayList();
                 Set<User> waitlistees=SubscriptionDatabaseAccessObject.getWaitlistedSubscribers(confId);
-                // TODO check this sorts properly
-                Queue<WaitlistReportRow> waitlistQueue=new PriorityQueue<>((arg0, arg1) -> arg0.getRegistrationUnixTime()>=arg1.getRegistrationUnixTime()?1:0);
-                waitlistees.forEach(t->waitlistQueue.offer(new WaitlistReportRow(t,confId)));
+                Queue<WaitlistReportRow> waitlistQueue=new PriorityQueue<>((arg0, arg1) -> Long.compare(arg0.getRegistrationUnixTime(),arg1.getRegistrationUnixTime()));
+                if(waitlistees!=null)waitlistees.forEach(t->waitlistQueue.offer(new WaitlistReportRow(t,confId)));
                 while(waitlistQueue.peek()!=null)waitlisteeReports.add(waitlistQueue.poll());
                 tableView.setItems(waitlisteeReports);
-                // TODO code to set column names
+                idCol.setText(label("reportCol.id","ID"));
+                param1Col.setText(label("reportCol.name","Name"));
+                param2Col.setText(label("reportCol.email","Email"));
+                param3Col.setText(label("reportCol.position","Position"));
                 break;
             case SUBSCRIPTIONS:
                 ObservableList<ReportRow> subscriptionsReports=FXCollections.observableArrayList();
                 Set<Conference> subscriptions=SubscriptionDatabaseAccessObject.getSubscriptions(userId);
-                for(Conference subscription:subscriptions)subscriptionsReports.add(new SubscriptionReportRow(subscription));
+                if(subscriptions!=null)for(Conference subscription:subscriptions)subscriptionsReports.add(new SubscriptionReportRow(subscription));
                 subscriptionsReports.sort(Comparator.comparingInt(ReportRow::getId));
                 tableView.setItems(subscriptionsReports);
-                // TODO code to set column names
+                idCol.setText(label("reportCol.id","ID"));
+                param1Col.setText(label("reportCol.title","Title"));
+                param2Col.setText(label("reportCol.location","Location"));
+                param3Col.setText(label("reportCol.capacity","Capacity"));
                 break;
             case OCCUPANCY:
                 ObservableList<ReportRow> occupancyReports=FXCollections.observableArrayList();
                 Set<Conference> confs=ConferenceDatabaseAccessObject.getAll();
-                for(Conference conf:confs)occupancyReports.add(new OccupancyReportRow(conf));
+                if(confs!=null)for(Conference conf:confs)occupancyReports.add(new OccupancyReportRow(conf));
                 occupancyReports.sort(Comparator.comparingInt(ReportRow::getId));
                 tableView.setItems(occupancyReports);
-                // remove the last column
-                tableView.getColumns().remove(tableView.getColumns().size()-1);
-                // TODO code to set column names
+                idCol.setText(label("reportCol.id","ID"));
+                param1Col.setText(label("reportCol.title","Title"));
+                param2Col.setText(label("reportCol.occupancy","Occupancy"));
+                hideLastColumn=true;
                 break;
             case UNREGISTERED:
                 ObservableList<ReportRow> unregisteredReports=FXCollections.observableArrayList();
                 Set<Conference> unregisteredConferences=ConferenceDatabaseAccessObject.getUnregsitered();
-                for(Conference conference:unregisteredConferences)unregisteredReports.add(new UnregisteredReportRow(conference));
+                if(unregisteredConferences!=null)for(Conference conference:unregisteredConferences)unregisteredReports.add(new UnregisteredReportRow(conference));
                 unregisteredReports.sort(Comparator.comparingInt(ReportRow::getId));
                 tableView.setItems(unregisteredReports);
+                idCol.setText(label("reportCol.id","ID"));
+                param1Col.setText(label("reportCol.title","Title"));
+                param2Col.setText(label("reportCol.location","Location"));
+                param3Col.setText(label("reportCol.capacity","Capacity"));
                 break;
         }
         tableView.getColumns().add(idCol);
         tableView.getColumns().add(param1Col);
         tableView.getColumns().add(param2Col);
-        tableView.getColumns().add(param3Col);
+        if(!hideLastColumn)tableView.getColumns().add(param3Col);
         return tableView;
     }
 }

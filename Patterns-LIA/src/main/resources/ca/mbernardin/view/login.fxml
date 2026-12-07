@@ -1,34 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="355.0" prefWidth="311.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.LoginController" stylesheets="../css/styles.css">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="355.0" prefWidth="311.0" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.LoginController">
    <children>
-      <Button fx:id="loginButton" layoutX="63.0" layoutY="261.0" mnemonicParsing="false" onAction="#Login" prefHeight="26.0" prefWidth="102.0" style="-fx-background-radius: 90; -fx-background-color: black;" text="Login" textFill="WHITE" />
-      <Button fx:id="signupButton" layoutX="180.0" layoutY="262.0" mnemonicParsing="false" onAction="#SignUp" prefHeight="26.0" prefWidth="102.0" style="-fx-background-radius: 90; -fx-background-color: black;" text="Sign up " textFill="WHITE" />
-      <Label fx:id="emailLabel" layoutX="19.0" layoutY="153.0" text="Email:">
+      <Button fx:id="loginButton" layoutX="131.0" layoutY="309.0" mnemonicParsing="false" onAction="#Login" prefHeight="26.0" prefWidth="74.0" styleClass="secondary" text="Login" textFill="WHITE" />
+      <Button fx:id="signupButton" layoutX="218.0" layoutY="309.0" mnemonicParsing="false" onAction="#SignUp" prefHeight="26.0" prefWidth="74.0" style="-fx-background-radius: 90; -fx-background-color: black;" text="Sign up " textFill="WHITE" />
+      <Label fx:id="emailLabel" layoutX="48.0" layoutY="191.0" text="Email:">
          <font>
             <Font name="Georgia" size="14.0" />
          </font>
       </Label>
-      <Label fx:id="passLabel" layoutX="14.0" layoutY="205.0" text="Password:">
+      <Label fx:id="passLabel" layoutX="27.0" layoutY="221.0" text="Password:">
          <font>
             <Font name="Georgia" size="14.0" />
          </font>
       </Label>
-      <TextField fx:id="emailTextFeild" layoutX="72.0" layoutY="149.0" prefHeight="26.0" prefWidth="197.0" style="-fx-background-radius: 90;" />
-      <Label fx:id="loginLable" layoutX="127.0" layoutY="84.0" prefHeight="29.0" prefWidth="74.0" text="Login">
+      <TextField fx:id="emailTextFeild" layoutX="95.0" layoutY="186.0" prefHeight="26.0" prefWidth="189.0" style="-fx-background-radius: 90;" />
+      <Label fx:id="loginLable" alignment="CENTER" layoutX="38.0" layoutY="68.0" prefHeight="92.0" prefWidth="236.0" styleClass="title" text="Conference Management" textAlignment="CENTER" wrapText="true">
          <font>
             <Font name="Georgia Bold" size="24.0" />
          </font>
       </Label>
-      <PasswordField fx:id="passwordField" layoutX="80.0" layoutY="201.0" prefHeight="26.0" prefWidth="189.0" style="-fx-background-radius: 90;" />
-      <ChoiceBox fx:id="LangChoiceBox" layoutX="217.0" layoutY="8.0" prefHeight="26.0" prefWidth="86.0" style="-fx-background-radius: 90; -fx-background-color: black;" />
+      <PasswordField fx:id="passwordField" layoutX="95.0" layoutY="216.0" prefHeight="26.0" prefWidth="189.0" style="-fx-background-radius: 90;" />
+      <Button fx:id="lang" layoutX="218.0" layoutY="22.0" mnemonicParsing="false" onAction="#switchLang" prefHeight="26.0" prefWidth="74.0" style="-fx-background-radius: 90; -fx-background-color: black;" text="EN/FR" textFill="WHITE" />
    </children>
 </Pane>

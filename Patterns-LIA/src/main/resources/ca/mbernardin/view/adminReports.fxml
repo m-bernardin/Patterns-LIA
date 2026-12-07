@@ -1,41 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="AdminReportsController"
-            prefHeight="400.0" prefWidth="600.0">
-  <HBox fx:id="wrapper"><children>
-    <Label fx:id="titleLbl"/>
+<AnchorPane prefHeight="400.0" prefWidth="684.0" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.AdminReportsController">
+<Label fx:id="titleLbl" layoutX="14.0" layoutY="14.0" prefHeight="35.0" prefWidth="565.0" styleClass="title" text="Title" />
+  <HBox fx:id="wrapper" layoutY="41.0" prefHeight="342.0" prefWidth="684.0"><children>
     <!--controls for selecting what reports to see-->
     <HBox fx:id="controlsBox"><children>
       <!--the selectors themselves-->
-      <VBox fx:id="selectorsBox"><children>
+      <VBox fx:id="selectorsBox" alignment="CENTER" prefHeight="342.0" prefWidth="230.0"><children>
         <!--select what report-->
-        <HBox fx:id="reportSelectorBox"><children>
-          <Label fx:id="reportSelectLbl"/>
-          <ChoiceBox fx:id="reportSelector" onAction="#updateTypeSelector"/>
-        </children></HBox>
+        <HBox fx:id="reportSelectorBox" alignment="CENTER_RIGHT"><children>
+          <Label fx:id="reportSelectLbl" textAlignment="RIGHT">
+                              <padding>
+                                 <Insets right="10.0" />
+                              </padding></Label>
+          <ChoiceBox fx:id="reportSelector" onAction="#updateTypeSelector" prefHeight="23.0" prefWidth="134.0" styleClass="lang-switch">
+                              <padding>
+                                 <Insets right="10.0" />
+                              </padding></ChoiceBox>
+        </children>
+                        <VBox.margin>
+                           <Insets bottom="10.0" />
+                        </VBox.margin>
+                        <padding>
+                           <Insets right="10.0" />
+                        </padding></HBox>
         <!--select conference||participant-->
-        <HBox fx:id="typeSelectorBox"><children>
-          <Label fx:id="typeSelectLbl"/>
-          <ChoiceBox fx:id="typeSelector"/>
-        </children></HBox>
+        <HBox fx:id="typeSelectorBox" alignment="CENTER_RIGHT"><children>
+          <Label fx:id="typeSelectLbl" textAlignment="RIGHT" />
+          <ChoiceBox fx:id="typeSelector" prefHeight="23.0" prefWidth="135.0" styleClass="lang-switch" />
+        </children>
+                        <VBox.margin>
+                           <Insets bottom="10.0" />
+                        </VBox.margin>
+                        <padding>
+                           <Insets right="10.0" />
+                        </padding></HBox>
+            <!--load the selected options into the table-->
+            <Button fx:id="loadBttn" alignment="CENTER" maxWidth="155.0" onAction="#loadReport" prefHeight="23.0" prefWidth="155.0">
+                        <VBox.margin>
+                           <Insets bottom="10.0" />
+                        </VBox.margin></Button>
+                <!--navigates back to the admin panel-->
+                <Button fx:id="backBttn" alignment="CENTER" maxWidth="159.0" onAction="#back" prefHeight="26.0" prefWidth="159.0" styleClass="secondary">
+                        <VBox.margin>
+                           <Insets bottom="10.0" />
+                        </VBox.margin></Button>
       </children></VBox>
-      <!--load the selected options into the table-->
-      <Button fx:id="loadBttn" onAction="#loadReport"/>
     </children></HBox>
     <!--wrapper for the table and its title-->
-    <HBox fx:id="tableBox"><children>
-      <Label fx:id="tableTitleLbl"/>
-      <TableView fx:id="reportsTable"></TableView>
-    </children></HBox>
-    <!--navigates back to the admin panel-->
-    <Button fx:id="backBttn" onAction="#back"/>
+    <HBox fx:id="tableBox" prefHeight="363.0" prefWidth="432.0"><children>
+      <Label fx:id="tableTitleLbl" />
+      <TableView fx:id="reportsTable" prefHeight="363.0" prefWidth="566.0" />
+    </children>
+            <HBox.margin>
+               <Insets top="20.0" />
+            </HBox.margin></HBox>
   </children></HBox>
 </AnchorPane>

@@ -27,6 +27,13 @@
     -fx-background-color: white;
     -fx-background-radius: 90;
 }
+.label.title {
+    -fx-font-size: 30;
+    -fx-font-weight: bold;
+}
+.label.description {
+    -fx-text-fill: #404040;
+}
 
 /* black language switcher: add styleClass="lang-switch" */
 .choice-box.lang-switch {
