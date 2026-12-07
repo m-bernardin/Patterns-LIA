@@ -4,20 +4,20 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.AdminReportsController">
+<AnchorPane prefHeight="400.0" prefWidth="684.0" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mbernardin.controller.AdminReportsController">
 <Label fx:id="titleLbl" layoutX="14.0" layoutY="14.0" prefHeight="35.0" prefWidth="565.0" styleClass="title" text="Title" />
-  <HBox fx:id="wrapper" layoutY="41.0" prefHeight="342.0" prefWidth="600.0"><children>
+  <HBox fx:id="wrapper" layoutY="41.0" prefHeight="342.0" prefWidth="684.0"><children>
     <!--controls for selecting what reports to see-->
     <HBox fx:id="controlsBox"><children>
       <!--the selectors themselves-->
-      <VBox fx:id="selectorsBox" alignment="CENTER" prefHeight="342.0" prefWidth="146.0"><children>
+      <VBox fx:id="selectorsBox" alignment="CENTER" prefHeight="342.0" prefWidth="230.0"><children>
         <!--select what report-->
         <HBox fx:id="reportSelectorBox" alignment="CENTER_RIGHT"><children>
           <Label fx:id="reportSelectLbl" textAlignment="RIGHT">
                               <padding>
                                  <Insets right="10.0" />
                               </padding></Label>
-          <ChoiceBox fx:id="reportSelector" onAction="#updateTypeSelector" prefWidth="50.0" styleClass="lang-switch">
+          <ChoiceBox fx:id="reportSelector" onAction="#updateTypeSelector" prefHeight="23.0" prefWidth="134.0" styleClass="lang-switch">
                               <padding>
                                  <Insets right="10.0" />
                               </padding></ChoiceBox>
@@ -31,7 +31,7 @@
         <!--select conference||participant-->
         <HBox fx:id="typeSelectorBox" alignment="CENTER_RIGHT"><children>
           <Label fx:id="typeSelectLbl" textAlignment="RIGHT" />
-          <ChoiceBox fx:id="typeSelector" prefWidth="50.0" styleClass="lang-switch" />
+          <ChoiceBox fx:id="typeSelector" prefHeight="23.0" prefWidth="135.0" styleClass="lang-switch" />
         </children>
                         <VBox.margin>
                            <Insets bottom="10.0" />
@@ -40,12 +40,12 @@
                            <Insets right="10.0" />
                         </padding></HBox>
             <!--load the selected options into the table-->
-            <Button fx:id="loadBttn" alignment="CENTER" maxWidth="100.0" onAction="#loadReport">
+            <Button fx:id="loadBttn" alignment="CENTER" maxWidth="155.0" onAction="#loadReport" prefHeight="23.0" prefWidth="155.0">
                         <VBox.margin>
                            <Insets bottom="10.0" />
                         </VBox.margin></Button>
                 <!--navigates back to the admin panel-->
-                <Button fx:id="backBttn" alignment="CENTER" maxWidth="100.0" onAction="#back" styleClass="secondary">
+                <Button fx:id="backBttn" alignment="CENTER" maxWidth="159.0" onAction="#back" prefHeight="26.0" prefWidth="159.0" styleClass="secondary">
                         <VBox.margin>
                            <Insets bottom="10.0" />
                         </VBox.margin></Button>
