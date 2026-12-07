@@ -1,6 +1,6 @@
 package ca.mbernardin.controller;
 
-import java.awt.Button;
+import javafx.scene.control.Button;
 import java.util.Comparator;
 
 import ca.mbernardin.i18n.I18n;
@@ -50,7 +50,7 @@ public class AdminReportsController {
     }
     @FXML
     public void back(){
-        SceneManager.setMain("adminPanel",I18n.translate("adminPanel.title"));
+        SceneManager.setMain("adminPanel", I18n.translate("adminPanel.titleLbl"));
     }
     private void loadReportSelector(){
         ObservableList<ReportType> items=reportSelector.getItems();
@@ -102,9 +102,9 @@ public class AdminReportsController {
         titleLbl.setText(I18n.translate("adminReports.titleLbl"));
         reportSelectLbl.setText(I18n.translate("adminReports.reportSelectLbl"));
         typeSelectLbl.setText(I18n.translate("adminReports.typeSelectLbl"));
-        loadBttn.setLabel(I18n.translate("adminReports.loadBttn"));
+        loadBttn.setText(I18n.translate("adminReports.loadBttn"));
         tableTitleLbl.setText(I18n.translate("adminReports.tableTitleLbl"));
-        backBttn.setLabel(I18n.translate("adminReports.backBttn"));
+        backBttn.setText(I18n.translate("adminReports.backBttn"));
 
     }
 }

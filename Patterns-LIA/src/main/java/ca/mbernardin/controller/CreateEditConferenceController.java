@@ -22,8 +22,6 @@ public class CreateEditConferenceController {
 	private Session session = Session.getInstance();
 	private int conferenceId = -1;
     @FXML
-    private ChoiceBox<Locale> LangChoiceBox;
-    @FXML
     private TextField capTextField;
     @FXML
     private Button createButton;
@@ -40,13 +38,11 @@ public class CreateEditConferenceController {
     
     
     /**
-     * Initializes the language and time selection options.
+     * Initializes the selection options.
      * Default conference creation
      */
     @FXML
     public void initialize() {
-    	LangChoiceBox.getItems().addAll(Locale.CANADA, Locale.CANADA_FRENCH);
-    	LangChoiceBox.setValue(session.getLocale());
         createButton.setDisable(false);
         saveButton.setDisable(true);
     }
@@ -167,6 +163,12 @@ public class CreateEditConferenceController {
     private void showError(String message) {
       SceneManager.showError(message, "Conference Error");
     }
+
+    @FXML
+    private void goBack() {
+        SceneManager.closeWindow("createEditConference");
+    }
+
 
 }
  
