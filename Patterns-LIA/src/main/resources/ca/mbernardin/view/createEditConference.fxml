@@ -31,7 +31,7 @@
       <TextField fx:id="titleTextField" layoutX="20.0" layoutY="92.0" prefHeight="33.0" prefWidth="155.0" style="-fx-background-radius: 90;" />
       <TextField fx:id="locTextField" layoutX="16.0" layoutY="330.0" prefHeight="33.0" prefWidth="358.0" style="-fx-background-radius: 90;" />
       <Button fx:id="createButton" layoutX="212.0" layoutY="375.0" mnemonicParsing="false" onAction="#CreateConference" prefHeight="26.0" prefWidth="74.0" styleClass="secondary" text="Create" textFill="WHITE" />
-      <Button fx:id="saveButton" layoutX="294.0" layoutY="375.0" mnemonicParsing="false" onAction="#SaveConference" prefHeight="26.0" prefWidth="74.0" style="-fx-background-radius: 90; -fx-background-color: black; -fx-font-family: Georgia;" text="Save" textFill="WHITE" />
+      <Button fx:id="saveButton" layoutX="294.0" layoutY="375.0" mnemonicParsing="false" onAction="#SaveConference" prefHeight="26.0" prefWidth="74.0" text="Save" textFill="WHITE" />
       <DatePicker fx:id="sDatePicker" layoutX="20.0" layoutY="205.0" prefHeight="33.0" prefWidth="161.0" />
       <DatePicker fx:id="eDatePicker" layoutX="20.0" layoutY="259.0" prefHeight="33.0" prefWidth="161.0" />
       <Button fx:id="backButton" layoutX="16.0" layoutY="375.0" mnemonicParsing="false" onAction="#goBack" prefHeight="26.0" prefWidth="74.0" styleClass="secondary" text="← back" textFill="WHITE" />

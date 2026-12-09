@@ -18,6 +18,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
 import java.util.Set;
 
 /**
@@ -264,7 +265,9 @@ public class ParticipantController {
 			showError(I18n.translate("participant.loadFailure"));
 			return;
 		}
-		partTableView.setItems(FXCollections.observableArrayList(conferences));
+		partTableView.setItems(FXCollections.observableArrayList(conferences.stream().
+				sorted(Comparator.comparingInt(Conference::getConferenceId))
+				.toList()));
 	}
 
 	private static <T> void showDateTime(TableColumn<T, Date> column){

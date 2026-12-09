@@ -19,6 +19,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;
 import java.sql.Date;
+import java.util.Comparator;
 import java.util.Set;
 
 /**
@@ -58,7 +59,7 @@ public class MySubscriptionsController {
         showDateTime(startDateCol);
         showDateTime(endDateCol);
 
-        subsTable.setItems(subscriptions);
+        subsTable.setItems(subscriptions.sorted(Comparator.comparingInt(SubscriptionRow::getConferenceId)));
 
         populateText();
         refreshButton();

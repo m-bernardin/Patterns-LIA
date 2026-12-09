@@ -69,6 +69,9 @@ public class SignupController {
             if(UserService.serviceCreateAccount(nameField.getText(),emailField.getText(),ageField.getText(),psswdField.getText())){
                 SceneManager.showInfo(I18n.translate("signup.createSuccessMessage"),I18n.translate("signup.createSuccessTitle"));
             }
+            else if(UserService.emailExists(emailField.getText())) {
+                SceneManager.showError(I18n.translate("signup.emailExistsMessage"), I18n.translate("signup.emailExistsTitle"));
+            }
         }
         catch(InvalidFormatException e){
             String message=I18n.translate("signup.invalidMessage");

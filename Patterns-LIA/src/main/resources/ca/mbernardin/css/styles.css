@@ -7,14 +7,12 @@
     -fx-text-fill: #1b1b1b;
 }
 
-/* black pill button (default) */
 .button {
     -fx-background-color: black;
     -fx-background-radius: 90;
     -fx-text-fill: white;
 }
 
-/* outlined pill button: add styleClass="secondary" */
 .button.secondary {
     -fx-background-color: transparent;
     -fx-border-color: black;
@@ -22,7 +20,14 @@
     -fx-text-fill: black;
 }
 
-/* pill inputs */
+.button:hover {
+    -fx-background-radius: 10;
+}
+
+.button.secondary:hover {
+    -fx-border-radius: 10;
+}
+
 .text-field, .password-field {
     -fx-background-color: white;
     -fx-background-radius: 90;
@@ -35,7 +40,6 @@
     -fx-text-fill: #404040;
 }
 
-/* black language switcher: add styleClass="lang-switch" */
 .choice-box.lang-switch {
     -fx-background-color: black;
     -fx-background-radius: 90;

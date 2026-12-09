@@ -3,6 +3,7 @@ package ca.mbernardin.controller;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
 import java.util.Set;
 
 import ca.mbernardin.dao.ConferenceDatabaseAccessObject;
@@ -151,7 +152,7 @@ public class AdminPanelController {
      * Called at initialization.
      */
     private void setupTable(){
-        idCol.setCellValueFactory(new PropertyValueFactory<>("id"));
+        idCol.setCellValueFactory(new PropertyValueFactory<>("conferenceId"));
         titleCol.setCellValueFactory(new PropertyValueFactory<>("title"));
         capacityCol.setCellValueFactory(new PropertyValueFactory<>("capacity"));
         startCol.setCellValueFactory(new PropertyValueFactory<>("startDate"));
@@ -166,6 +167,7 @@ public class AdminPanelController {
         ObservableList<ConferenceRow> confs=FXCollections.observableArrayList();
         Set<Conference> prototypeConfs=ConferenceDatabaseAccessObject.getAll();
         prototypeConfs.forEach(t->confs.add(new ConferenceRow(t)));
+        confs.sort(Comparator.comparingInt(ConferenceRow::getConferenceId));
         confTable.setItems(confs);
     }
 

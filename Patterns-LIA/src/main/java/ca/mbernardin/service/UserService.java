@@ -96,4 +96,7 @@ public class UserService {
         confs.forEach(t->ids.add(t.getUserId()));
         return ids;
     }
+    public static boolean emailExists(String email) {
+        return UserDatabaseAccessObject.getIdByEmail(email) != -1;
+    }
 }
